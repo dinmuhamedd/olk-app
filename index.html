@@ -5,463 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#1a1f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <title>ОЛК Тренажёр</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0f1224;
-    --surface: #1a1f3a;
-    --surface2: #232847;
-    --accent: #4f8ef7;
-    --accent2: #7c5cfc;
-    --success: #2ecc71;
-    --warn: #f39c12;
-    --danger: #e74c3c;
-    --text: #e8eaf6;
-    --text2: #9095b8;
-    --border: #2d3260;
-    --radius: 16px;
-    --radius-sm: 10px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    max-width: 480px;
-    margin: 0 auto;
-    overflow-x: hidden;
-  }
-  h1,h2,h3 { font-family: 'Montserrat', sans-serif; }
+:root {
+  --bg:#0f1224;--surface:#1a1f3a;--surface2:#232847;
+  --accent:#4f8ef7;--accent2:#7c5cfc;
+  --success:#2ecc71;--warn:#f39c12;--danger:#e74c3c;
+  --text:#e8eaf6;--text2:#9095b8;--border:#2d3260;
+  --radius:16px;--radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;overflow-x:hidden}
+h1,h2,h3{font-family:'Montserrat',sans-serif}
+.screen{display:none;flex-direction:column;min-height:100vh;padding:20px 16px;animation:fadeIn .3s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-  /* ── SCREENS ── */
-  .screen { display: none; flex-direction: column; min-height: 100vh; padding: 20px 16px; animation: fadeIn .3s ease; }
-  .screen.active { display: flex; }
-  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+/* HOME */
+.home-header{text-align:center;padding:40px 0 30px}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:16px;box-shadow:0 8px 32px rgba(79,142,247,.35)}
+.home-header h1{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.home-header p{color:var(--text2);font-size:14px;margin-top:6px}
+.menu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;margin-bottom:12px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s;-webkit-user-select:none}
+.menu-card:active{transform:scale(.97);background:var(--surface2)}
+.menu-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.menu-card h3{font-size:15px;font-weight:700}
+.menu-card p{font-size:12px;color:var(--text2);margin-top:3px}
+.menu-arrow{margin-left:auto;color:var(--text2);font-size:18px}
 
-  /* ── HOME ── */
-  .home-header {
-    text-align: center;
-    padding: 40px 0 30px;
-  }
-  .logo-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 80px; height: 80px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    font-family: 'Montserrat', sans-serif;
-    font-size: 28px;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 16px;
-    box-shadow: 0 8px 32px rgba(79,142,247,.35);
-  }
-  .home-header h1 { font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
-  .home-header p { color: var(--text2); font-size: 14px; margin-top: 6px; }
+/* PAGE HEADER */
+.page-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.back-btn{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;transition:background .2s}
+.back-btn:active{background:var(--surface2)}
+.page-title{font-size:20px;font-weight:800}
 
-  .menu-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 16px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    cursor: pointer;
-    transition: all .2s;
-    -webkit-user-select: none;
-  }
-  .menu-card:active { transform: scale(.97); background: var(--surface2); }
-  .menu-icon {
-    width: 48px; height: 48px;
-    border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
-  }
-  .menu-card h3 { font-size: 15px; font-weight: 700; }
-  .menu-card p { font-size: 12px; color: var(--text2); margin-top: 3px; }
-  .menu-arrow { margin-left: auto; color: var(--text2); font-size: 18px; }
+/* COMP LIST */
+.comp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+.comp-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.comp-num{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.comp-name{font-size:15px;font-weight:700}
+.comp-def{font-size:12px;color:var(--text2);line-height:1.5}
+.comp-tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;margin-top:8px;font-weight:600}
 
-  /* ── COMPETENCIES ── */
-  .page-header {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 20px;
-  }
-  .back-btn {
-    width: 38px; height: 38px;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 18px;
-    flex-shrink: 0;
-    transition: background .2s;
-  }
-  .back-btn:active { background: var(--surface2); }
-  .page-title { font-size: 20px; font-weight: 800; }
+/* SELECT MODE */
+.mode-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px 16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.mode-card:active{transform:scale(.97)}
+.mode-card.selected{border-color:var(--accent);background:rgba(79,142,247,.1)}
+.mode-card h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.mode-card p{font-size:12px;color:var(--text2)}
+.comp-select-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.comp-select-item{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;cursor:pointer;font-size:14px;font-weight:600;transition:all .2s}
+.comp-select-item.selected{border-color:var(--accent);color:var(--accent);background:rgba(79,142,247,.1)}
 
-  .comp-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: all .2s;
-  }
-  .comp-card:active { transform: scale(.98); }
-  .comp-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-  .comp-num {
-    width: 30px; height: 30px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; flex-shrink: 0;
-  }
-  .comp-name { font-size: 15px; font-weight: 700; }
-  .comp-def { font-size: 12px; color: var(--text2); line-height: 1.5; }
-  .comp-tag {
-    display: inline-block;
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    margin-top: 8px;
-    font-weight: 600;
-  }
+/* TEST */
+.test-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.timer-badge{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700;font-family:'Montserrat',sans-serif}
+.timer-badge.warn{border-color:var(--warn);color:var(--warn)}
+.timer-badge.danger{border-color:var(--danger);color:var(--danger)}
+.progress-bar{height:4px;background:var(--surface2);border-radius:2px;margin-bottom:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .4s ease}
+.q-counter{font-size:13px;color:var(--text2);font-weight:600}
+.comp-label{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:7px;margin-bottom:14px;border:1px solid}
+.question-text{font-size:16px;line-height:1.6;font-weight:500;margin-bottom:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);transition:all .15s;display:flex;align-items:flex-start;gap:12px}
+.option-btn:active{transform:scale(.98)}
+.option-btn.selected{background:rgba(79,142,247,.15);border-color:var(--accent)}
+.option-letter{width:26px;height:26px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-family:'Montserrat',sans-serif;margin-top:1px}
+.option-btn.selected .option-letter{background:var(--accent);color:#fff}
 
-  /* ── TEST ── */
-  .test-topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .timer-badge {
-    display: flex; align-items: center; gap: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 14px; font-weight: 700;
-    font-family: 'Montserrat', sans-serif;
-  }
-  .timer-badge.warn { border-color: var(--warn); color: var(--warn); }
-  .timer-badge.danger { border-color: var(--danger); color: var(--danger); }
-  .progress-bar {
-    height: 4px;
-    background: var(--surface2);
-    border-radius: 2px;
-    margin-bottom: 20px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    border-radius: 2px;
-    transition: width .4s ease;
-  }
-  .q-counter { font-size: 13px; color: var(--text2); font-weight: 600; }
-  .comp-label {
-    display: inline-block;
-    font-size: 11px; font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 7px;
-    margin-bottom: 14px;
-    background: rgba(79,142,247,.15);
-    color: var(--accent);
-    border: 1px solid rgba(79,142,247,.3);
-  }
-  .question-text {
-    font-size: 16px;
-    line-height: 1.6;
-    font-weight: 500;
-    margin-bottom: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-  }
-  .options-list { display: flex; flex-direction: column; gap: 10px; }
-  .option-btn {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    text-align: left;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    color: var(--text);
-    transition: all .15s;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .option-btn:active { transform: scale(.98); }
-  .option-btn.selected {
-    background: rgba(79,142,247,.15);
-    border-color: var(--accent);
-    color: var(--text);
-  }
-  .option-letter {
-    width: 26px; height: 26px;
-    border-radius: 7px;
-    background: var(--surface2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700;
-    flex-shrink: 0;
-    font-family: 'Montserrat', sans-serif;
-  }
-  .option-btn.selected .option-letter {
-    background: var(--accent);
-    color: #fff;
-  }
-  .nav-btns {
-    display: flex; gap: 10px;
-    margin-top: 24px;
-    padding-bottom: 20px;
-  }
-  .btn {
-    flex: 1;
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    border: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px; font-weight: 700;
-    cursor: pointer;
-    transition: all .2s;
-  }
-  .btn:active { transform: scale(.97); }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff;
-    box-shadow: 0 4px 16px rgba(79,142,247,.3);
-  }
-  .btn-secondary {
-    background: var(--surface);
-    color: var(--text2);
-    border: 1px solid var(--border);
-  }
-  .btn-danger {
-    background: rgba(231,76,60,.15);
-    color: var(--danger);
-    border: 1px solid rgba(231,76,60,.3);
-  }
+/* NAV BTNS */
+.nav-btns{display:flex;gap:10px;margin-top:24px;padding-bottom:20px}
+.btn{flex:1;padding:14px;border-radius:var(--radius-sm);border:none;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 16px rgba(79,142,247,.3)}
+.btn-secondary{background:var(--surface);color:var(--text2);border:1px solid var(--border)}
 
-  /* ── RESULTS ── */
-  .result-hero {
-    text-align: center;
-    padding: 30px 0 24px;
-  }
-  .score-circle {
-    width: 120px; height: 120px;
-    border-radius: 50%;
-    margin: 0 auto 16px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    font-family: 'Montserrat', sans-serif;
-    position: relative;
-  }
-  .score-circle svg {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%;
-    transform: rotate(-90deg);
-  }
-  .score-circle .score-num {
-    font-size: 32px; font-weight: 800;
-    position: relative; z-index: 1;
-  }
-  .score-circle .score-label {
-    font-size: 11px; color: var(--text2);
-    position: relative; z-index: 1;
-  }
-  .result-verdict {
-    font-size: 18px; font-weight: 800;
-    margin-bottom: 6px;
-  }
-  .result-sub { font-size: 13px; color: var(--text2); }
+/* RESULTS */
+.result-hero{text-align:center;padding:30px 0 24px}
+.score-circle{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;position:relative}
+.score-circle svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
+.score-num{font-size:32px;font-weight:800;position:relative;z-index:1}
+.score-label{font-size:11px;color:var(--text2);position:relative;z-index:1}
+.result-verdict{font-size:18px;font-weight:800;margin-bottom:6px}
+.result-sub{font-size:13px;color:var(--text2)}
+.result-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.result-section h3{font-size:13px;font-weight:700;margin-bottom:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.comp-result-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.comp-result-name{font-size:13px;flex:1}
+.comp-bar{width:80px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.comp-bar-fill{height:100%;border-radius:3px}
+.comp-pct{font-size:12px;font-weight:700;width:36px;text-align:right}
 
-  .result-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-  .result-section h3 {
-    font-size: 14px; font-weight: 700;
-    margin-bottom: 12px;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: .5px;
-  }
-  .comp-result-row {
-    display: flex; align-items: center; gap: 10px;
-    margin-bottom: 10px;
-  }
-  .comp-result-name { font-size: 13px; flex: 1; }
-  .comp-bar {
-    width: 80px; height: 6px;
-    background: var(--surface2);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .comp-bar-fill {
-    height: 100%;
-    border-radius: 3px;
-  }
-  .comp-pct { font-size: 12px; font-weight: 700; width: 36px; text-align: right; }
+/* CONTRADICTION / REVIEW */
+.review-item{background:var(--surface2);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;border-left:4px solid var(--border)}
+.review-item.correct{border-left-color:var(--success)}
+.review-item.wrong{border-left-color:var(--danger)}
+.review-item.twin-conflict{border-left-color:var(--warn)}
+.review-status{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.review-item.correct .review-status{color:var(--success)}
+.review-item.wrong .review-status{color:var(--danger)}
+.review-item.twin-conflict .review-status{color:var(--warn)}
+.review-q{font-size:13px;font-weight:600;margin-bottom:8px;line-height:1.5}
+.review-your{font-size:12px;color:var(--text2);margin-bottom:3px}
+.review-your span{color:var(--danger);font-weight:600}
+.review-correct{font-size:12px;color:var(--text2);margin-bottom:8px}
+.review-correct span{color:var(--success);font-weight:600}
+.review-explain{font-size:12px;color:var(--text2);line-height:1.6;padding-top:8px;border-top:1px solid var(--border);margin-top:6px}
+.review-explain strong{color:var(--accent)}
 
-  .contradiction-item {
-    background: var(--surface2);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-bottom: 8px;
-    border-left: 3px solid var(--danger);
-  }
-  .contradiction-item.ok { border-left-color: var(--success); }
-  .contr-label {
-    font-size: 11px; font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    margin-bottom: 6px;
-  }
-  .contradiction-item .contr-label { color: var(--danger); }
-  .contradiction-item.ok .contr-label { color: var(--success); }
-  .contr-q { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
-  .contr-a { font-size: 13px; font-weight: 500; }
-  .contr-explain {
-    font-size: 12px;
-    color: var(--text2);
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-    line-height: 1.5;
-  }
-
-  /* ── SELECT MODE ── */
-  .mode-card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: all .2s;
-  }
-  .mode-card:active { transform: scale(.97); }
-  .mode-card.selected { border-color: var(--accent); background: rgba(79,142,247,.1); }
-  .mode-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-  .mode-card p { font-size: 12px; color: var(--text2); }
-
-  .comp-select-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .comp-select-item {
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    cursor: pointer;
-    font-size: 14px; font-weight: 600;
-    transition: all .2s;
-  }
-  .comp-select-item:active { transform: scale(.98); }
-  .comp-select-item.selected { border-color: var(--accent); color: var(--accent); background: rgba(79,142,247,.1); }
-
-  .info-banner {
-    background: rgba(79,142,247,.1);
-    border: 1px solid rgba(79,142,247,.3);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    font-size: 13px;
-    color: var(--text2);
-    margin: 12px 0;
-    line-height: 1.5;
-  }
-  .info-banner strong { color: var(--accent); }
-
-  .divider { height: 1px; background: var(--border); margin: 16px 0; }
-
-  /* number question */
-  .number-input {
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 14px;
-    font-size: 24px;
-    color: var(--text);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    width: 100%;
-    text-align: center;
-    outline: none;
-    margin-top: 8px;
-  }
-  .number-input:focus { border-color: var(--accent); }
-
-  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .pill {
-    padding: 8px 14px;
-    border-radius: 20px;
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    font-size: 13px; font-weight: 600;
-    cursor: pointer;
-    transition: all .15s;
-  }
-  .pill.selected { background: rgba(79,142,247,.2); border-color: var(--accent); color: var(--accent); }
-  .pill:active { transform: scale(.95); }
-
-  scrollbar-width: none;
-  ::-webkit-scrollbar { display: none; }
+.info-banner{background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.3);border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;color:var(--text2);margin:12px 0;line-height:1.5}
+.info-banner strong{color:var(--accent)}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.tab-row{display:flex;gap:6px;margin-bottom:12px}
+.tab-btn{flex:1;padding:8px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s}
+.tab-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(79,142,247,.1)}
+::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
 
-<!-- ══════════════ HOME ══════════════ -->
+<!-- HOME -->
 <div id="screen-home" class="screen active">
   <div class="home-header">
     <div class="logo-badge">ОЛК</div>
     <h1>Тренажёр ОЛК</h1>
     <p>Подготовка к оценке личных качеств</p>
   </div>
-
   <div class="menu-card" onclick="showScreen('screen-competencies')">
     <div class="menu-icon" style="background:rgba(79,142,247,.15)">📚</div>
-    <div>
-      <h3>Компетенции</h3>
-      <p>Определения и логика ответов</p>
-    </div>
+    <div><h3>Компетенции</h3><p>Определения и ключевые принципы</p></div>
     <span class="menu-arrow">›</span>
   </div>
-
   <div class="menu-card" onclick="showScreen('screen-select-mode')">
     <div class="menu-icon" style="background:rgba(124,92,252,.15)">✏️</div>
-    <div>
-      <h3>Тренировка</h3>
-      <p>По одной компетенции или полный тест</p>
-    </div>
+    <div><h3>Тренировка</h3><p>По одной компетенции</p></div>
     <span class="menu-arrow">›</span>
   </div>
-
   <div class="menu-card" onclick="startFullTest()">
     <div class="menu-icon" style="background:rgba(46,204,113,.15)">🎯</div>
-    <div>
-      <h3>Полный тест ОЛК</h3>
-      <p>130 вопросов · 100 минут · с таймером</p>
-    </div>
+    <div><h3>Полный тест ОЛК</h3><p>Все вопросы · 100 минут · с таймером</p></div>
     <span class="menu-arrow">›</span>
   </div>
-
   <div class="divider"></div>
-  <div style="text-align:center; color:var(--text2); font-size:12px; padding-bottom:20px;">
-    Административная служба · Корпус «Б»
-  </div>
+  <div style="text-align:center;color:var(--text2);font-size:12px;padding-bottom:20px">Административная служба · Корпус «Б»</div>
 </div>
 
-<!-- ══════════════ COMPETENCIES ══════════════ -->
+<!-- COMPETENCIES -->
 <div id="screen-competencies" class="screen">
   <div class="page-header">
     <div class="back-btn" onclick="showScreen('screen-home')">‹</div>
@@ -470,71 +162,49 @@
   <div id="comp-list"></div>
 </div>
 
-<!-- ══════════════ SELECT MODE ══════════════ -->
+<!-- SELECT MODE -->
 <div id="screen-select-mode" class="screen">
   <div class="page-header">
     <div class="back-btn" onclick="showScreen('screen-home')">‹</div>
     <h2 class="page-title">Тренировка</h2>
   </div>
-
-  <div class="mode-card selected" id="mode-single" onclick="selectMode('single')">
-    <h3>По компетенции</h3>
-    <p>Выбери одну тему и отработай её</p>
-  </div>
-  <div class="mode-card" id="mode-full-train" onclick="selectMode('full-train')">
-    <h3>Полный тест без таймера</h3>
-    <p>Все вопросы, но без ограничения времени</p>
-  </div>
-
-  <div id="comp-picker" class="comp-select-list">
-    <div style="font-size:13px; color:var(--text2); margin-bottom:4px;">Выбери компетенцию:</div>
-  </div>
-
-  <div class="info-banner" id="mode-info">
-    Выбери компетенцию для тренировки
-  </div>
-
-  <button class="btn btn-primary" onclick="startTraining()" id="start-train-btn" style="margin-top:8px;">Начать</button>
+  <div class="comp-select-list" id="comp-picker"></div>
+  <div class="info-banner" id="mode-info">Выбери компетенцию для тренировки</div>
+  <button class="btn btn-primary" onclick="startTraining()" style="margin-top:8px">Начать</button>
 </div>
 
-<!-- ══════════════ TEST ══════════════ -->
+<!-- TEST -->
 <div id="screen-test" class="screen">
   <div class="test-topbar">
     <div class="back-btn" onclick="confirmExit()">✕</div>
-    <div class="q-counter" id="q-counter">1 / 22</div>
+    <div class="q-counter" id="q-counter">1 / 30</div>
     <div class="timer-badge" id="timer-display" style="display:none">⏱ 100:00</div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-
   <div class="comp-label" id="comp-label">Компетенция</div>
   <div class="question-text" id="question-text">Текст вопроса</div>
   <div class="options-list" id="options-list"></div>
-
   <div class="nav-btns">
     <button class="btn btn-secondary" onclick="prevQuestion()" id="btn-prev">← Назад</button>
     <button class="btn btn-primary" onclick="nextQuestion()" id="btn-next">Далее →</button>
   </div>
 </div>
 
-<!-- ══════════════ RESULTS ══════════════ -->
+<!-- RESULTS -->
 <div id="screen-results" class="screen">
   <div class="page-header">
     <div class="back-btn" onclick="showScreen('screen-home')">‹</div>
     <h2 class="page-title">Результаты</h2>
   </div>
-
   <div class="result-hero">
-    <div class="score-circle" id="score-circle">
+    <div class="score-circle">
       <svg viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="52" fill="none" stroke="#232847" stroke-width="10"/>
         <circle cx="60" cy="60" r="52" fill="none" stroke="url(#grad)" stroke-width="10"
           stroke-linecap="round" stroke-dasharray="326.7" id="score-arc" stroke-dashoffset="326.7"/>
-        <defs>
-          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#4f8ef7"/>
-            <stop offset="100%" stop-color="#7c5cfc"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4f8ef7"/><stop offset="100%" stop-color="#7c5cfc"/>
+        </linearGradient></defs>
       </svg>
       <div class="score-num" id="score-num">0%</div>
       <div class="score-label">достоверность</div>
@@ -543,587 +213,666 @@
     <div class="result-sub" id="result-sub">—</div>
   </div>
 
-  <div class="result-section" id="section-comp-results"></div>
-  <div class="result-section" id="section-contradictions"></div>
+  <div class="tab-row">
+    <button class="tab-btn active" id="tab-comp" onclick="switchTab('comp')">По компетенциям</button>
+    <button class="tab-btn" id="tab-review" onclick="switchTab('review')">Разбор ответов</button>
+    <button class="tab-btn" id="tab-twin" onclick="switchTab('twin')">Близнецы</button>
+  </div>
 
-  <button class="btn btn-primary" onclick="showScreen('screen-home')" style="margin-top:8px; margin-bottom:24px;">На главную</button>
+  <div id="tab-comp-content">
+    <div class="result-section" id="section-comp-results"></div>
+  </div>
+  <div id="tab-review-content" style="display:none">
+    <div class="result-section" id="section-review"></div>
+  </div>
+  <div id="tab-twin-content" style="display:none">
+    <div class="result-section" id="section-twins"></div>
+  </div>
+
+  <button class="btn btn-primary" onclick="showScreen('screen-home')" style="margin-top:8px;margin-bottom:24px">На главную</button>
 </div>
 
 <script>
 // ═══════════════════════════════════════
-//  DATA
+// COMPETENCIES
 // ═══════════════════════════════════════
 const COMPETENCIES = [
-  { id:'stress',    name:'Стрессоустойчивость',              color:'#4f8ef7', tag:'Исполнитель · Руководитель' },
-  { id:'init',      name:'Инициативность',                    color:'#7c5cfc', tag:'Все уровни' },
-  { id:'resp',      name:'Ответственность',                   color:'#2ecc71', tag:'Все уровни' },
-  { id:'orient',    name:'Ориентация на потребителя',         color:'#f39c12', tag:'Исполнитель' },
-  { id:'integrity', name:'Добропорядочность',                 color:'#e74c3c', tag:'Все уровни' },
-  { id:'selfdev',   name:'Саморазвитие',                      color:'#1abc9c', tag:'Исполнитель' },
-  { id:'speed',     name:'Оперативность',                     color:'#3498db', tag:'Исполнитель' },
-  { id:'collab',    name:'Сотрудничество и взаимодействие',   color:'#9b59b6', tag:'Все уровни' },
-  { id:'mgmt',      name:'Управление деятельностью',          color:'#e67e22', tag:'Руководитель' },
-  { id:'decide',    name:'Принятие решений',                  color:'#27ae60', tag:'Руководитель' },
-  { id:'leader',    name:'Лидерство',                         color:'#c0392b', tag:'Руководитель' },
-  { id:'strategy',  name:'Стратегическое мышление',           color:'#8e44ad', tag:'Руководитель' },
-  { id:'change',    name:'Управление изменениями',            color:'#16a085', tag:'Руководитель' },
+  {id:'stress',   name:'Стрессоустойчивость',             color:'#4f8ef7', tag:'Все уровни'},
+  {id:'init',     name:'Инициативность',                   color:'#7c5cfc', tag:'Все уровни'},
+  {id:'resp',     name:'Ответственность',                  color:'#2ecc71', tag:'Все уровни'},
+  {id:'orient',   name:'Ориентация на потребителя',        color:'#f39c12', tag:'Исполнитель'},
+  {id:'integrity',name:'Добропорядочность',                color:'#e74c3c', tag:'Все уровни'},
+  {id:'selfdev',  name:'Саморазвитие',                     color:'#1abc9c', tag:'Исполнитель'},
+  {id:'speed',    name:'Оперативность',                    color:'#3498db', tag:'Исполнитель'},
+  {id:'collab',   name:'Сотрудничество и взаимодействие', color:'#9b59b6', tag:'Все уровни'},
+  {id:'mgmt',     name:'Управление деятельностью',         color:'#e67e22', tag:'Руководитель'},
+  {id:'decide',   name:'Принятие решений',                 color:'#27ae60', tag:'Руководитель'},
+  {id:'leader',   name:'Лидерство',                        color:'#c0392b', tag:'Руководитель'},
+  {id:'strategy', name:'Стратегическое мышление',          color:'#8e44ad', tag:'Руководитель'},
+  {id:'change',   name:'Управление изменениями',           color:'#16a085', tag:'Руководитель'},
 ];
 
 const COMP_DEFS = {
-  stress:    'Способность сохранять самообладание, продуктивность и эмоциональное равновесие в условиях давления, конфликтов и неопределённости.',
-  init:      'Способность инициировать действия, предвидеть проблемы и возможности, брать на себя ответственность за свои решения и их последствия.',
-  resp:      'Готовность принимать на себя обязательства и нести ответственность за результаты своей деятельности.',
-  orient:    'Ориентация на потребности граждан как потребителей государственных услуг, стремление к качественному и своевременному обслуживанию.',
-  integrity: 'Соответствие поведения нормам этики, честность, прозрачность и нетерпимость к коррупции.',
-  selfdev:   'Стремление к постоянному профессиональному и личностному росту, открытость к новым знаниям.',
-  speed:     'Способность быстро и качественно выполнять поставленные задачи в установленные сроки.',
-  collab:    'Умение эффективно работать в команде, выстраивать рабочие отношения и достигать общих целей.',
-  mgmt:      'Целенаправленный процесс планирования, организации, мотивации и контроля для достижения целей организации.',
-  decide:    'Способность принимать обоснованные решения в условиях неопределённости и ограниченных ресурсов.',
-  leader:    'Способность влиять на людей, мотивировать их и вести за собой для достижения общих целей.',
-  strategy:  'Способность долгосрочного планирования, анализа критических факторов и принятия решений для достижения целей.',
-  change:    'Готовность и способность внедрять изменения, преодолевать сопротивление и адаптироваться к новым условиям.',
+  stress:'Способность сохранять самообладание, продуктивность и эмоциональное равновесие в условиях давления, конфликтов и неопределённости. Госслужащий обязан оставаться профессиональным даже в самых напряжённых ситуациях.',
+  init:'Способность инициировать действия, предвидеть проблемы и возможности, брать на себя ответственность за решения. Инициативный сотрудник не ждёт приказа — он предлагает идеи и действует.',
+  resp:'Готовность принимать обязательства и нести ответственность за результаты. Ответственный человек признаёт ошибки, не перекладывает вину и выполняет взятые обязательства.',
+  orient:'Ориентация на потребности граждан как потребителей государственных услуг. Главный критерий — удовлетворённость гражданина качеством и своевременностью услуги.',
+  integrity:'Соответствие поведения нормам этики. Честность, прозрачность, нетерпимость к коррупции. Добропорядочный госслужащий действует по закону даже под давлением.',
+  selfdev:'Стремление к постоянному профессиональному и личностному росту. Открытость к новым знаниям и инструментам, готовность учиться без внешнего принуждения.',
+  speed:'Способность быстро и качественно выполнять поставленные задачи в установленные сроки. Оперативность = результат в срок, без потери качества.',
+  collab:'Умение эффективно работать в команде, выстраивать рабочие отношения и достигать общих целей через взаимодействие, а не конкуренцию.',
+  mgmt:'Целенаправленный процесс планирования, организации, мотивации и контроля ресурсов для достижения целей. Руководитель управляет, а не делает всё сам.',
+  decide:'Способность принимать обоснованные решения в условиях неопределённости. Решение должно быть взвешенным, законным и направленным на результат.',
+  leader:'Способность влиять на людей, мотивировать их и вести за собой. Лидер берёт ответственность за коллективный результат, а не только за свой участок.',
+  strategy:'Способность долгосрочного планирования и анализа. Стратег видит общую картину и долгосрочные последствия, а не только ближайшие задачи.',
+  change:'Готовность внедрять изменения, преодолевать сопротивление и адаптироваться. Ценит и новые, и проверенные методы, но не боится нового.',
 };
 
-// twin_id — ID парного вопроса-близнеца; recommended — индекс правильного ответа (0-based); type: 'choice'|'number'
+// ═══════════════════════════════════════
+// QUESTIONS
+// Формат: options - массив, recommended - индекс правильного ответа
+// Ответы намеренно перемешаны — правильный не всегда первый
+// ═══════════════════════════════════════
 const QUESTIONS = [
+
   // ── СТРЕССОУСТОЙЧИВОСТЬ ──
-  { id:'s1', comp:'stress', type:'choice', twin_id:'s2',
-    text:'В ситуации, когда Вы сталкиваетесь с агрессивным и гневливым человеком, который громко возмущается и не желает понимать вас — как Вы поступаете?',
-    options:['Проявлю самообладание и не буду давать эмоциональную оценку этому человеку','Упрежу конфликт — ещё на расстоянии избегу встречи с ним','Поступлю так, как советовали другие (родители, друзья)','Проигнорирую этого человека, сделаю вид, что его нет','Расположу к себе этого человека, вызову чувство доверия'],
-    recommended:0,
-    explain:'Стрессоустойчивость = сохранять спокойствие и самообладание. Избегание конфликта (б) — не решение. Игнорирование (г) — непрофессионально для госслужащего.' },
-  { id:'s2', comp:'stress', type:'choice', twin_id:'s1',
-    text:'Всегда ли вы сохраняете спокойствие в чрезвычайных ситуациях?',
-    options:['Да, я предельно собран и спокоен','Почти всегда — иногда нервничаю','Зависит от ситуации','Нет, сильный стресс выбивает меня из колеи','Стараюсь, но не всегда получается'],
-    recommended:0,
-    explain:'Пара к вопросу s1. Если вы выбрали самообладание в конфликте — логично ответить, что сохраняете спокойствие всегда. Противоречие: "сохраняю самообладание" + "не всегда спокоен".' },
-  { id:'s3', comp:'stress', type:'choice', twin_id:null,
-    text:'При коллегах руководитель поднял на вас голос. Ваше состояние?',
-    options:['Меня это заденет, но я продолжу работать','Мне всё равно — я выше этого','Я буду возмущён и отвечу в тон','Тихо проглочу обиду','Немедленно пойду к вышестоящему руководству'],
-    recommended:0,
-    explain:'Правильный ответ показывает: вы человек (не робот), вас задевает несправедливость, но вы продолжаете профессионально работать. Полное безразличие неправдоподобно.' },
+  {id:'s1', comp:'stress', twin_id:'s2',
+   text:'В ситуации, когда Вы сталкиваетесь с агрессивным и гневливым человеком, который громко возмущается и не желает понимать вас — как Вы поступаете?',
+   options:['Упрежу конфликт — ещё на расстоянии избегу встречи','Проявлю самообладание и не буду давать эмоциональную оценку','Поступлю так, как советовали другие','Проигнорирую этого человека','Немедленно вызову охрану'],
+   recommended:1,
+   explain:'Стрессоустойчивость — это прежде всего самообладание. Избегать конфликта (а) — не решение проблемы. Игнорирование (г) — непрофессионально для госслужащего, работающего с людьми. Правильная стратегия: сохранять спокойствие и не давать эмоциональных оценок.'},
+
+  {id:'s2', comp:'stress', twin_id:'s1',
+   text:'Всегда ли вы сохраняете спокойствие в чрезвычайных ситуациях?',
+   options:['Нет, сильный стресс выбивает меня из колеи','Стараюсь, но не всегда получается','Да, я предельно собран и спокоен','Зависит от ситуации','Почти всегда — иногда нервничаю'],
+   recommended:2,
+   explain:'Пара к вопросу s1. Если вы сохраняете самообладание с агрессивным человеком — логично, что и в целом сохраняете спокойствие. Противоречие: "проявляю самообладание" + "нет, стресс выбивает из колеи" — программа это зафиксирует.'},
+
+  {id:'s3', comp:'stress', twin_id:null,
+   text:'При коллегах руководитель поднял на вас голос. Ваше состояние?',
+   options:['Мне всё равно — я выше этого','Тихо проглочу обиду','Немедленно отвечу в тон','Меня это заденет, но я продолжу работать профессионально','Немедленно пойду к вышестоящему руководству'],
+   recommended:3,
+   explain:'Правильный ответ показывает: вы человек, а не робот — вас задевает несправедливость. Но профессионализм важнее эмоций. Полное безразличие (а) — неправдоподобно. Ответить в тон (в) — нарушение этики госслужащего.'},
+
+  {id:'s4', comp:'stress', twin_id:null,
+   text:'Можете ли вы быть приветливым с людьми, не скрывая своего истинного отношения к ним?',
+   options:['Нет, я не умею притворяться','Только с теми, кто мне симпатичен','Редко — обычно я прямолинеен','Всегда — даже если человек мне неприятен','Иногда, когда этого требует ситуация'],
+   recommended:3,
+   explain:'Госслужащий работает со всеми гражданами без исключения. Профессиональная приветливость — это не притворство, а служебная обязанность. Способность оставаться вежливым с неприятными людьми — признак высокой стрессоустойчивости и профессионализма.'},
+
+  {id:'s5', comp:'stress', twin_id:null,
+   text:'На вас одновременно свалилось несколько срочных задач, и вы понимаете, что не успеете выполнить все в срок. Ваши действия?',
+   options:['Паникую и прошу коллег взять часть работы','Расставлю приоритеты и сообщу руководителю о ситуации','Буду работать ночью, чтобы успеть всё','Выберу самые простые задачи и сделаю их','Скажу, что всё готово, и попрошу продление позже'],
+   recommended:1,
+   explain:'Стрессоустойчивость — это не геройство, а управление собой в условиях давления. Расставить приоритеты + честно сообщить руководителю — профессиональный подход. Скрывать проблему (д) нарушает принцип ответственности.'},
 
   // ── ИНИЦИАТИВНОСТЬ ──
-  { id:'i1', comp:'init', type:'choice', twin_id:'i2',
-    text:'Что из перечисленного может характеризовать Вашу инициативность?',
-    options:['Я всегда предлагаю инициативные решения и идеи','Я всегда осуществляю свой стиль работы','Я всегда самостоятельно подстраиваюсь под существующий темп','Я всегда реагирую на условия, влияющие на работу','Я всегда отзываюсь на поручения и задания руководителя'],
-    recommended:0,
-    explain:'Инициативность — это генерация идей и предложений, а не просто исполнительность. Ответ (д) описывает исполнительность, но не инициативу.' },
-  { id:'i2', comp:'init', type:'choice', twin_id:'i1',
-    text:'Согласны ли вы внедрять в отдел инновационные технологии, чтобы облегчить и упростить работу?',
-    options:['Согласен, буду внедрять несмотря на трудности','Согласен, но только если коллектив поддержит','Согласен, но сначала нужно изучить опыт других','Не уверен — сначала нужно взвесить риски','Нет, лучше работать проверенными методами'],
-    recommended:0,
-    explain:'Пара к i1. Если вы предлагаете идеи — логично поддерживать инновации. Противоречие: "всегда предлагаю идеи" + "лучше работать по старому".' },
-  { id:'i3', comp:'init', type:'choice', twin_id:'i4',
-    text:'Вы внедряете инновационные технологии, но сотрудники недовольны — это замедляет работу на начальном этапе. Ваши действия?',
-    options:['Продолжу внедрение несмотря ни на что','Приостановлю — результат работы важнее','Проведу обучение и поддержу сотрудников','Вернусь к старым методам до стабилизации','Передам решение руководству'],
-    recommended:0,
-    explain:'Инициативность + управление изменениями: стратегическая цель важнее временных неудобств. Отказ от внедрения — противоречие инициативности.' },
-  { id:'i4', comp:'init', type:'choice', twin_id:'i3',
-    text:'В любом вопросе надо опираться только на старые и проверенные методы. Согласны?',
-    options:['Нет — наряду со старыми методами нужно пробовать новое','Да — надёжность важнее экспериментов','Зависит от сферы деятельности','Частично согласен — нельзя рисковать в госслужбе','Согласен, инновации — для бизнеса, не для госслужбы'],
-    recommended:0,
-    explain:'Пара к i3. Если вы продолжаете внедрение несмотря на сложности (i3) — логично, что не ограничиваетесь только старыми методами.' },
+  {id:'i1', comp:'init', twin_id:'i2',
+   text:'Что из перечисленного лучше всего характеризует Вашу инициативность?',
+   options:['Я всегда отзываюсь на поручения руководителя','Я самостоятельно подстраиваюсь под темп работы','Я всегда предлагаю новые идеи и инициативные решения','Я реагирую на условия, влияющие на работу','Я осуществляю свой стиль работы'],
+   recommended:2,
+   explain:'Инициативность — генерация идей и предложений по собственной воле, без ожидания указаний. Отзываться на поручения (а) — это исполнительность, но не инициатива. Подстраиваться под темп (б) — адаптивность, тоже не инициатива.'},
+
+  {id:'i2', comp:'init', twin_id:'i1',
+   text:'Согласны ли вы внедрять в отдел инновационные технологии, чтобы облегчить работу?',
+   options:['Нет, лучше работать проверенными методами','Согласен, но только если коллектив поддержит','Согласен, буду внедрять несмотря на начальные трудности','Не уверен — сначала нужно взвесить все риски','Согласен, но пусть сначала другие попробуют'],
+   recommended:2,
+   explain:'Пара к i1. Если вы предлагаете новые идеи — логично активно поддерживать инновации. Противоречие: "всегда предлагаю идеи" + "нет, лучше работать по старому" — программа зафиксирует несоответствие.'},
+
+  {id:'i3', comp:'init', twin_id:'i4',
+   text:'Вы внедряете инновационные технологии в отдел, но сотрудники недовольны — это замедляет работу на начальном этапе. Ваши действия?',
+   options:['Приостановлю — результат работы отдела важнее','Верну старые методы до стабилизации','Передам решение руководству','Продолжу внедрение, проведу дополнительное обучение сотрудников','Подожду, пока недовольство само утихнет'],
+   recommended:3,
+   explain:'Инициативность + управление изменениями: стратегическая цель важнее временных неудобств. Полный возврат к старому (б) — противоречит самому факту внедрения. Правильно: продолжать + помочь коллегам адаптироваться через обучение.'},
+
+  {id:'i4', comp:'init', twin_id:'i3',
+   text:'В любом вопросе надо опираться только на старые и проверенные методы. Согласны?',
+   options:['Да — надёжность важнее экспериментов','Частично согласен — нельзя рисковать в госслужбе','Да, инновации — для бизнеса, не для госслужбы','Нет — наряду со старыми методами нужно пробовать новое','Согласен, зачем менять то, что работает'],
+   recommended:3,
+   explain:'Пара к i3. Если продолжаете внедрение несмотря на трудности — логично не ограничиваться только старыми методами. Эти два ответа должны быть согласованы: нельзя быть за инновации в одном вопросе и против в другом.'},
+
+  {id:'i5', comp:'init', twin_id:null,
+   text:'Ваш руководитель не даёт вам никаких заданий на этой неделе. Ваши действия?',
+   options:['Отдохну — раз нет заданий, значит можно расслабиться','Спрошу у коллег, чем можно помочь','Буду ждать указаний — самодеятельность опасна','Самостоятельно найду полезные задачи и займусь ими','Сообщу руководителю, что у меня нет работы'],
+   recommended:3,
+   explain:'Инициативность = действовать без внешнего толчка. Самостоятельно найти полезные задачи — прямое проявление инициативы. Ожидание указаний (в) — противоположность инициативности.'},
 
   // ── ОТВЕТСТВЕННОСТЬ ──
-  { id:'r1', comp:'resp', type:'choice', twin_id:'r2',
-    text:'В отделе был конфликт, в котором участвовали непосредственно вы. Об этом узнало руководство. Ваши действия?',
-    options:['Признаю своё участие и расскажу как всё было','Буду отрицать — чтобы не навредить репутации','Переложу ответственность на инициатора конфликта','Уклонюсь от разговора, скажу, что не помню','Попрошу коллег подтвердить мою версию'],
-    recommended:0,
-    explain:'Ответственность = признание своих действий. Это демонстрирует зрелость и вызывает уважение руководства. Сокрытие — высокий риск потери доверия.' },
-  { id:'r2', comp:'resp', type:'choice', twin_id:'r1',
-    text:'Возникает ли у вас раздражение, если вы не закончите запланированное?',
-    options:['Да, всегда — я очень требователен к себе','Иногда, если задание было важным','Нет, завтра доделаю','Редко — стараюсь не беспокоиться о незавершённом','Нет, главное — качество, а не скорость'],
-    recommended:0,
-    explain:'Пара к r1. Ответственный человек признаёт ошибки (r1) и требователен к себе (r2). Противоречие: "признаю участие в конфликте" + "мне всё равно, что не завершил".' },
-  { id:'r3', comp:'resp', type:'choice', twin_id:null,
-    text:'Перед большим руководством вы рекомендовали сотрудника для важного задания, но он не справился. Кто несёт ответственность?',
-    options:['Исполнитель — каждый отвечает за свою работу','Я — как рекомендовавший этого человека','Разделим ответственность поровну','Никто — форс-мажор бывает','Комиссия должна разобраться'],
-    recommended:0,
-    explain:'Каждый отвечает за свой участок работы. Вы рекомендовали — но исполнитель принял обязательство и знал требования. Брать вину за чужой провал — неверная позиция.' },
+  {id:'r1', comp:'resp', twin_id:'r2',
+   text:'В отделе произошёл конфликт с вашим участием. Об этом узнало руководство. Ваши действия?',
+   options:['Буду отрицать — чтобы не навредить репутации','Переложу ответственность на инициатора','Уклонюсь от разговора, скажу что не помню','Признаю своё участие и честно расскажу как всё было','Попрошу коллег подтвердить мою версию'],
+   recommended:3,
+   explain:'Ответственность = признание своих действий без уклонения. Это демонстрирует профессиональную зрелость. Отрицание (а) или перекладывание вины (б) — в итоге приводят к большему ущербу репутации, когда правда выяснится.'},
+
+  {id:'r2', comp:'resp', twin_id:'r1',
+   text:'Возникает ли у вас раздражение, если не удаётся завершить запланированное?',
+   options:['Нет, завтра доделаю','Редко — стараюсь не беспокоиться о незавершённом','Нет, главное качество, а не скорость','Да, всегда — я очень требователен к себе','Иногда, если задание было очень важным'],
+   recommended:3,
+   explain:'Пара к r1. Ответственный человек признаёт ошибки (r1) и требователен к себе (r2). Противоречие: "признаю участие в конфликте" + "мне всё равно, что не завершил" — программа зафиксирует непоследовательность.'},
+
+  {id:'r3', comp:'resp', twin_id:null,
+   text:'Вы рекомендовали сотрудника руководству для важного задания, но он не справился. Кто несёт ответственность?',
+   options:['Я — как рекомендовавший','Разделим ответственность поровну','Никто — форс-мажор','Исполнитель — каждый отвечает за свою работу','Комиссия должна разобраться'],
+   recommended:3,
+   explain:'Каждый отвечает за свой участок работы. Исполнитель принял обязательство и знал требования должности. Брать вину за чужой провал — неверная позиция, которая размывает границы ответственности в коллективе.'},
+
+  {id:'r4', comp:'resp', twin_id:null,
+   text:'Вы допустили ошибку в важном документе, и её заметил ваш коллега, а не руководитель. Ваши действия?',
+   options:['Попрошу коллегу молчать и тихо исправлю','Исправлю и не буду никому говорить','Сам сообщу руководителю об ошибке и исправлю','Скажу, что это была намеренная корректировка','Подожду — может, никто больше не заметит'],
+   recommended:2,
+   explain:'Ответственность — это честность перед руководством, даже когда это невыгодно. Самостоятельное признание ошибки формирует доверие. Сокрытие (б) — риск большего ущерба, если ошибка всплывёт позже.'},
 
   // ── ОРИЕНТАЦИЯ НА ПОТРЕБИТЕЛЯ ──
-  { id:'o1', comp:'orient', type:'choice', twin_id:null,
-    text:'Если в рабочей обстановке Вы столкнулись с услугополучателем, который требует особого внимания и выражает недовольство жизнью. Как поведёте себя?',
-    options:['Продемонстрирую исполнительность и обязательность','Не поддамся эмоциям, буду стабильным','Эмоционально поддержу, успокою его','Продемонстрирую профессиональную грамотность','Вызову у него чувство доверия и безопасности'],
-    recommended:0,
-    explain:'Ориентация на потребителя = показать клиенту, что его вопрос будет решён. Исполнительность и обязательность — то, что нужно недовольному посетителю.' },
-  { id:'o2', comp:'orient', type:'choice', twin_id:null,
-    text:'Вы сотрудник ЦОНа и видите, что ваш коллега неправильно обслуживает услугополучателя. Ваши действия?',
-    options:['Распечатаю ему инструкцию по работе с клиентами','Скажу об этом руководителю','Вмешаюсь и помогу клиенту сам','Сделаю вид, что не заметил','Поговорю с коллегой после смены'],
-    recommended:0,
-    explain:'Правильный ответ — конкретное и профессиональное действие: предоставить инструкцию. Это помогает и клиенту, и коллеге без конфликта.' },
+  {id:'o1', comp:'orient', twin_id:null,
+   text:'Услугополучатель требует особого отношения и выражает недовольство жизнью и работой госорганов в целом. Как Вы поведёте себя?',
+   options:['Не поддамся эмоциям, буду стабильным','Эмоционально поддержу и успокою его','Продемонстрирую исполнительность и обязательность в решении его вопроса','Продемонстрирую профессиональную грамотность','Вызову у него чувство доверия и безопасности'],
+   recommended:2,
+   explain:'Ориентация на потребителя = показать гражданину, что его вопрос будет решён. Конкретная исполнительность и обязательность — именно то, что нужно недовольному посетителю. Просто "успокоить" (б) без решения проблемы — недостаточно.'},
+
+  {id:'o2', comp:'orient', twin_id:null,
+   text:'Вы сотрудник ЦОНа и видите, что ваш коллега неправильно обслуживает услугополучателя. Ваши действия?',
+   options:['Сделаю вид, что не заметил','Вмешаюсь и сам начну обслуживать клиента','Сообщу руководителю сразу','Распечатаю коллеге инструкцию по работе с клиентами и тихо объясню','Поговорю с коллегой после смены'],
+   recommended:3,
+   explain:'Правильный ответ — конкретное профессиональное действие: дать инструкцию и объяснить. Это помогает и клиенту, и коллеге, без публичного конфликта. Полное игнорирование (а) — нарушение обязанности. Немедленная "сдача" руководителю (в) — избыточно для такой ситуации.'},
+
+  {id:'o3', comp:'orient', twin_id:null,
+   text:'Какую оценку своей деятельности Вы считаете наиболее высокой?',
+   options:['Видно, что в эту работу вложена душа','Очень довольны результатами работы','Претензий нет, всё хорошо','Эта работа такая, как нужно отделу','Работа выполнена добросовестно'],
+   recommended:3,
+   explain:'Ориентация на результат для организации, а не на личную похвалу. "Такая, как нужно отделу" = работа соответствует реальным потребностям, а не просто выглядит хорошо. Личная похвала (а, б) — субъективна и не отражает пользу для организации.'},
+
+  {id:'o4', comp:'orient', twin_id:null,
+   text:'Гражданин обращается к вам с вопросом не по вашей компетенции. Ваши действия?',
+   options:['Скажу, что это не моё дело','Направлю гражданина в нужный отдел и объясню как туда попасть','Приму обращение и разберусь сам','Скажу обратиться письменно','Перенаправлю, не объясняя куда именно'],
+   recommended:1,
+   explain:'Ориентация на потребителя = не просто отказать, а помочь найти решение. Направить с объяснением — минимально необходимый стандарт госслужащего. Просто "это не моё" (а) — нарушение принципа ориентации на гражданина.'},
 
   // ── ДОБРОПОРЯДОЧНОСТЬ ──
-  { id:'d1', comp:'integrity', type:'choice', twin_id:'d2',
-    text:'Вы владеете конфиденциальной информацией, которая интересует многих людей, включая близких. Как поступите?',
-    options:['Разъясню, что предупреждён об ответственности, в том числе уголовной','Откажу в нарушении конфиденциальности, в том числе близким','С близкими необходимо делиться всем','Сообщу правоохранителям о заинтересованных лицах','Буду избегать разговоров о работе'],
-    recommended:0,
-    explain:'Лучший ответ — объяснить правовые последствия. Это профессионально и убедительно. Просто "откажу" (б) тоже хорошо, но без объяснения.' },
-  { id:'d2', comp:'integrity', type:'choice', twin_id:'d1',
-    text:'Вы замечаете, что коллега занимается незаконными действиями (коррупция). Ваши действия?',
-    options:['Немедленно сообщу руководству или в антикоррупционный орган','Поговорю с коллегой наедине и попрошу прекратить','Буду наблюдать, соберу доказательства','Сделаю вид, что не заметил','Анонимно сообщу по телефону доверия'],
-    recommended:0,
-    explain:'Пара к d1. Защищать конфиденциальность (d1) и не терпеть коррупцию (d2) — единая линия поведения. Немедленное сообщение = соблюдение закона.' },
-  { id:'d3', comp:'integrity', type:'choice', twin_id:null,
-    text:'Руководитель отдела настаивает, чтобы Вы пошли на компромисс, нарушив этический кодекс. Как поступите?',
-    options:['Сообщу о действиях руководства администрации или правоохранительным органам','Обсужу с руководством условия компромисса','Для дальнейшей работы пойду на компромисс','Игнорирую провоцирующую ситуацию','Сообщу коллегам, попрошу поддержки'],
-    recommended:0,
-    explain:'Единственный правильный ответ: сообщить в уполномоченный орган. Любой компромисс с этическим нарушением — нарушение закона.' },
+  {id:'d1', comp:'integrity', twin_id:'d2',
+   text:'Вы владеете конфиденциальной информацией, которая интересует многих людей, включая близких. Как поступите?',
+   options:['С близкими необходимо делиться всем','Буду избегать разговоров о работе','Сообщу правоохранителям о заинтересованных лицах','Откажу всем и объясню, что несу уголовную ответственность за разглашение','Дам понять, что информация есть, но не раскрою деталей'],
+   recommended:3,
+   explain:'Лучший ответ — объяснить правовые последствия и твёрдо отказать. Это профессионально и убедительно. Делиться с близкими (а) — прямое нарушение закона. Просто "избегать разговоров" (б) — недостаточно твёрдая позиция.'},
+
+  {id:'d2', comp:'integrity', twin_id:'d1',
+   text:'Вы замечаете, что коллега занимается незаконными действиями — предположительно коррупция. Ваши действия?',
+   options:['Поговорю с коллегой наедине и попрошу прекратить','Сделаю вид, что не заметил','Буду наблюдать, соберу больше доказательств','Анонимно сообщу по телефону доверия','Немедленно сообщу руководству или в антикоррупционный орган'],
+   recommended:4,
+   explain:'Пара к d1. Защищать конфиденциальность и не терпеть коррупцию — единая линия поведения добропорядочного госслужащего. Промедление (в) или анонимность (г) — ослабляют позицию. Немедленное сообщение в уполномоченный орган — единственно правильная реакция.'},
+
+  {id:'d3', comp:'integrity', twin_id:null,
+   text:'Руководитель настаивает, чтобы Вы пошли на компромисс, нарушив этический кодекс. Как поступите?',
+   options:['Обсужу с руководством условия компромисса','Для сохранения работы пойду на компромисс','Игнорирую ситуацию','Сообщу коллегам, попрошу поддержки','Сообщу о действиях руководства в вышестоящую администрацию или правоохранительные органы'],
+   recommended:4,
+   explain:'Нарушение этического кодекса — нарушение закона. Никакой компромисс здесь недопустим. Сообщить в уполномоченный орган — единственно верное действие. Обсуждать условия нарушения (а) или соглашаться из страха (б) — это соучастие.'},
+
+  {id:'d4', comp:'integrity', twin_id:null,
+   text:'В чём чаще всего выражается показатель этичности личности в профессиональной сфере?',
+   options:['В постоянной поддержке позитивного имиджа','В признании вас коллегами','В отсутствии терпимости к правонарушениям','В постоянном проявлении профессионализма','В точном выполнении заданий и поручений'],
+   recommended:2,
+   explain:'Этичность = нетерпимость к правонарушениям. Это более глубокий показатель, чем имидж (а) или исполнительность (д). Нетерпимость к нарушениям — активная позиция, а не пассивное "хорошее поведение".'},
 
   // ── САМОРАЗВИТИЕ ──
-  { id:'sd1', comp:'selfdev', type:'choice', twin_id:'sd2',
-    text:'Ваш коллега вышел из отпуска и не может войти в рабочую колею. За его отсутствие коллеги освоили новую программу. Он отказывается работать и требует обучения. Выберите одну из причин его поведения?',
-    options:['Сотрудник стремится быть заметным и значимым','Сотрудник не заинтересован в освоении новых технологий','Сотрудник не планирует оставаться в отделе','Сотрудник неправильно оценён руководством','Сотрудник имеет свободное время'],
-    recommended:0,
-    explain:'Логичная причина: человек хочет обратить на себя внимание через требование. Остальные варианты не объясняют именно это поведение (отказ + требование).' },
-  { id:'sd2', comp:'selfdev', type:'choice', twin_id:'sd1',
-    text:'Как вы относитесь к освоению новых профессиональных инструментов и программ?',
-    options:['Осваиваю самостоятельно, не жду специального обучения','Осваиваю при наличии официального обучения','Предпочитаю работать в привычных программах','Осваиваю, если это прямо требует руководство','Стараюсь, но новое даётся тяжело'],
-    recommended:0,
-    explain:'Пара к sd1. Если коллега неправильно требует обучения — правильная позиция: сам осваиваю новое. Противоречие: "он не прав" + "я тоже жду официального обучения".' },
+  {id:'sd1', comp:'selfdev', twin_id:'sd2',
+   text:'Ваш коллега вышел из отпуска и требует специального обучения по новой программе, отказываясь работать без него. Выберите наиболее вероятную причину такого поведения?',
+   options:['Сотрудник не заинтересован в освоении новых технологий','Сотрудник не планирует оставаться в отделе','Сотрудник стремится быть заметным и значимым','Сотрудник неправильно оценён руководством','Сотрудник имеет слишком много свободного времени'],
+   recommended:2,
+   explain:'Отказ от работы + требование — это попытка привлечь внимание. Нежелание осваивать технологии (а) проявлялось бы иначе. "Быть заметным" — объясняет именно эту специфическую форму поведения (отказ + публичное требование).'},
+
+  {id:'sd2', comp:'selfdev', twin_id:'sd1',
+   text:'Как вы относитесь к освоению новых профессиональных инструментов и программ?',
+   options:['Осваиваю при наличии официального обучения','Предпочитаю работать в привычных программах','Осваиваю только если прямо требует руководство','Стараюсь, но новое даётся тяжело','Осваиваю самостоятельно, не жду специального обучения'],
+   recommended:4,
+   explain:'Пара к sd1. Если коллега неправильно требует обучения, ваша правильная позиция — противоположная: сам осваиваю новое. Противоречие: "он неправ в своём требовании" + "я тоже жду официального обучения" — логически несовместимо.'},
+
+  {id:'sd3', comp:'selfdev', twin_id:null,
+   text:'Как вы поступаете, когда сталкиваетесь с задачей, которую не умеете выполнять?',
+   options:['Говорю руководителю, что это не моя компетенция','Прошу передать задачу более опытному коллеге','Самостоятельно изучаю вопрос и нахожу решение','Жду, пока кто-то поможет','Делаю как умею, не сообщая о трудностях'],
+   recommended:2,
+   explain:'Саморазвитие = готовность учиться в процессе работы. Самостоятельное изучение нового — прямое проявление этой компетенции. Постоянно перекладывать задачи (б) или скрывать проблему (д) — признаки отсутствия саморазвития.'},
 
   // ── ОПЕРАТИВНОСТЬ ──
-  { id:'sp1', comp:'speed', type:'choice', twin_id:null,
-    text:'Вы всегда приходите вовремя в назначенное место?',
-    options:['Всегда или почти всегда','Обычно да, но бывают исключения','Стараюсь, но не всегда получается','Точность времени для меня не принципиальна','Нет, часто опаздываю'],
-    recommended:0,
-    explain:'Оперативность включает пунктуальность. "Всегда или почти всегда" — честный и сильный ответ.' },
-  { id:'sp2', comp:'speed', type:'choice', twin_id:null,
-    text:'В каком из процессов Вы чувствуете себя наиболее собранным и организованным?',
-    options:['В чётком выполнении планов, заданий и поручений','В соблюдении заданного порядка','В самостоятельном планировании действий','В постоянном соблюдении требований каждого рабочего дня','В умении проявлять уравновешенность и стабильность'],
-    recommended:0,
-    explain:'Оперативность = выполнение задач точно и в срок. Вариант (а) прямо описывает это качество.' },
+  {id:'sp1', comp:'speed', twin_id:null,
+   text:'Вы всегда приходите вовремя в назначенное место?',
+   options:['Нет, часто опаздываю','Точность времени для меня не принципиальна','Обычно да, но бывают исключения','Стараюсь, но не всегда получается','Всегда или почти всегда'],
+   recommended:4,
+   explain:'Оперативность включает пунктуальность. "Всегда или почти всегда" — честный и сильный ответ. "Почти всегда" важно — это не противоречие, а признак осознанности. Полное "всегда" звучит неправдоподобно.'},
+
+  {id:'sp2', comp:'speed', twin_id:null,
+   text:'В каком из процессов Вы чувствуете себя наиболее собранным и организованным?',
+   options:['В самостоятельном планировании действий','В умении проявлять уравновешенность','В соблюдении заданного порядка','В постоянном соблюдении требований','В чётком выполнении планов, заданий и поручений'],
+   recommended:4,
+   explain:'Оперативность = выполнение задач точно и в срок. Вариант "чёткое выполнение планов и поручений" прямо описывает это качество. Самостоятельное планирование (а) — ближе к инициативности или управлению деятельностью.'},
+
+  {id:'sp3', comp:'speed', twin_id:null,
+   text:'Вам предлагают после работы остаться и дополнительно поработать. Ваши действия?',
+   options:['Всегда соглашусь — работа превыше всего','Соглашусь, если руководитель просит','Откажусь — работодатель не должен нарушать трудовой распорядок','Соглашусь, если заплатят сверхурочные','Не отвечу прямо, скажу "посмотрим"'],
+   recommended:2,
+   explain:'Опора на закон — ключевой принцип госслужащего. Трудовой распорядок защищён законодательством. Отказ здесь — это не лень, а законопослушность. Безоговорочное согласие (б) — противоречит принципу соблюдения закона.'},
 
   // ── СОТРУДНИЧЕСТВО ──
-  { id:'c1', comp:'collab', type:'choice', twin_id:'c2',
-    text:'Что, по Вашему мнению, способствует успешному взаимодействию и положительным результатам в работе?',
-    options:['Точное понимание информации и коллег','Профессиональная грамотность','Чёткое изложение содержания информации','Полная профессиональная осведомлённость','Проявление искренности, честности, открытости в общении'],
-    recommended:0,
-    explain:'Взаимодействие строится прежде всего на понимании — не только информации, но и людей. Это основа сотрудничества.' },
-  { id:'c2', comp:'collab', type:'choice', twin_id:'c1',
-    text:'Ваш коллега не организованный. Что вы посоветуете, чтобы его поведение не влияло на результаты?',
-    options:['Посоветуете разбить одну задачу на несколько мелких','Морально поддержите, скажете что всё получится','Посоветуете перенять опыт более оперативных сотрудников','Посоветуете быть шустрее','Сообщите руководству'],
-    recommended:0,
-    explain:'Конкретный и практичный совет. Разбивка задачи — проверенный инструмент тайм-менеджмента. Коллаборация = помочь конкретным действием, а не словами.' },
+  {id:'c1', comp:'collab', twin_id:'c2',
+   text:'Что, по Вашему мнению, прежде всего способствует успешному взаимодействию в работе?',
+   options:['Профессиональная грамотность','Чёткое изложение информации','Полная профессиональная осведомлённость','Точное понимание информации и коллег','Проявление искренности и открытости в общении'],
+   recommended:3,
+   explain:'Взаимодействие строится прежде всего на взаимопонимании — не только информации, но и людей. Понять коллегу как человека важнее, чем быть профессионально грамотным (а). Без взаимопонимания любые коммуникации неэффективны.'},
+
+  {id:'c2', comp:'collab', twin_id:'c1',
+   text:'Ваш коллега не организованный, и это влияет на общий результат. Что вы посоветуете?',
+   options:['Морально поддержите, скажете что всё получится','Посоветуете перенять опыт более оперативных сотрудников','Посоветуете разбить одну большую задачу на несколько мелких','Посоветуете быть шустрее','Сообщите руководству'],
+   recommended:2,
+   explain:'Конкретный и практичный совет — разбивка задачи. Это проверенный инструмент тайм-менеджмента. Сотрудничество = помочь конкретным инструментом, а не словами поддержки (а) или жалобой руководству (д).'},
+
+  {id:'c3', comp:'collab', twin_id:null,
+   text:'Вы видите, что коллеги не укладываются в график из-за плохого планирования с их стороны. Ваши действия?',
+   options:['Помогу им — общий результат важнее','Не стану помогать — они должны нести ответственность за свои ошибки','Поговорю с руководителем','Сделаю их часть работы, не говоря им об этом','Публично укажу на их ошибку'],
+   recommended:1,
+   explain:'Важный принцип: каждый несёт ответственность за свои ошибки. Постоянно спасать безответственных коллег — снижает их ответственность и перегружает вас. Правильная позиция: пусть несут последствия своих решений.'},
 
   // ── УПРАВЛЕНИЕ ДЕЯТЕЛЬНОСТЬЮ ──
-  { id:'m1', comp:'mgmt', type:'choice', twin_id:null,
-    text:'Вы руководитель госоргана. Перепоручаете ли вы задания, которые можно перепоручить?',
-    options:['Да, почти всегда — это правильное делегирование','Нет, предпочитаю контролировать всё сам','Только стратегически важные оставляю себе','Перепоручаю, только если полностью доверяю сотруднику','Зависит от срочности задания'],
-    recommended:0,
-    explain:'Управление деятельностью включает делегирование. Руководитель должен контролировать процесс, а не делать всё сам.' },
-  { id:'m2', comp:'mgmt', type:'choice', twin_id:null,
-    text:'Два отдела объединили, вас назначили руководителем. Сотрудники конфликтуют. Ваши действия?',
-    options:['Точно распределю обязанности по должностным инструкциям и буду требовать исполнения','Проведу командный тренинг для сплочения','Поговорю с каждым сотрудником лично','Дам время — конфликт утихнет сам','Попрошу HR-специалиста разобраться'],
-    recommended:0,
-    explain:'Чёткое распределение ролей устраняет причину конфликта (неясность обязанностей). Это управленческое решение, а не психологическое.' },
+  {id:'m1', comp:'mgmt', twin_id:null,
+   text:'Вы руководитель госоргана. Перепоручаете ли вы задания, которые можно делегировать?',
+   options:['Нет, предпочитаю контролировать всё сам','Только если полностью доверяю сотруднику','Зависит от срочности','Да, почти всегда — это правильное делегирование','Перепоручаю, но всегда перепроверяю за исполнителем'],
+   recommended:3,
+   explain:'Управление деятельностью включает делегирование. Руководитель должен управлять и контролировать процесс, а не делать всё сам. "Контролировать всё сам" (а) — признак микроменеджмента, снижающего эффективность отдела.'},
+
+  {id:'m2', comp:'mgmt', twin_id:null,
+   text:'Вы — руководитель. Какие слова скажете подчинённому, не успевшему выполнить задание?',
+   options:['Ты провалил задание','Мы не достигли результата','Это твоя ответственность','Почему ты не справился?','Ты подвёл весь отдел'],
+   recommended:1,
+   explain:'"Мы не достигли результата" — управленческий подход: фокус на результате, а не на личности. Руководитель разделяет ответственность за работу отдела. Обвинения (а, в, д) — разрушают мотивацию и отношения.'},
+
+  {id:'m3', comp:'mgmt', twin_id:null,
+   text:'Два отдела объединили, вас назначили руководителем. Сотрудники бывших отделов конфликтуют. Ваши действия?',
+   options:['Дам время — конфликт утихнет сам','Проведу командный тренинг для сплочения','Поговорю с каждым сотрудником лично','Чётко распределю обязанности по должностным инструкциям и буду требовать исполнения','Попрошу HR-специалиста разобраться'],
+   recommended:3,
+   explain:'Чёткое распределение ролей устраняет причину конфликта — неясность обязанностей и пересечение зон ответственности. Это управленческое решение. Ждать (а) — пассивность. Тренинг (б) — полезен, но не устраняет первопричину.'},
 
   // ── ПРИНЯТИЕ РЕШЕНИЙ ──
-  { id:'dc1', comp:'decide', type:'choice', twin_id:null,
-    text:'Ваше руководство поставило новую, более сложную задачу, которая приведёт к модернизации функций отдела. Что предпримете в первую очередь?',
-    options:['Оптимизирую действия, использую минимальное количество операций','Рассмотрю результаты действий в перспективе','Совершу только результативные действия','Оперативно отреагирую на установки руководства','Обдуманно, рационально и планомерно подойду к задаче'],
-    recommended:0,
-    explain:'Принятие решений при новой сложной задаче: сначала оптимизация подхода — найти наиболее эффективный путь с минимумом операций.' },
+  {id:'dc1', comp:'decide', twin_id:null,
+   text:'Руководство поставило новую, более сложную задачу, которая приведёт к модернизации отдела. Что предпримете в первую очередь?',
+   options:['Оперативно отреагирую на установки руководства','Обдуманно, рационально и планомерно подойду к задаче','Рассмотрю результаты в перспективе','Оптимизирую действия, использую минимальное количество операций','Совершу только результативные действия'],
+   recommended:3,
+   explain:'При сложной новой задаче первый шаг — оптимизация подхода: найти наиболее эффективный путь с минимумом лишних операций. Просто "оперативно реагировать" (а) без плана — риск хаотичных действий.'},
+
+  {id:'dc2', comp:'decide', twin_id:null,
+   text:'Вы должны принять срочное решение, но у вас недостаточно информации. Ваши действия?',
+   options:['Отложу решение до получения полной информации','Приму решение наугад — главное скорость','Соберу максимум доступной информации, приму взвешенное решение и сообщу о рисках','Перепоручу принятие решения руководителю','Посоветуюсь со всеми коллегами перед принятием'],
+   recommended:2,
+   explain:'Принятие решений в условиях неопределённости — ключевая компетенция. Правильно: собрать доступную информацию + принять решение + честно обозначить риски. Бесконечно откладывать (а) или советоваться со всеми (д) — паралич решений.'},
 
   // ── ЛИДЕРСТВО ──
-  { id:'l1', comp:'leader', type:'choice', twin_id:null,
-    text:'Один из коллег проявляет лидерские качества и рвётся стать лидером отдела. Какой признак укажет на такого сотрудника?',
-    options:['Коллега, который демонстрирует другим результаты работы и работу над ошибками','Коллега, работая с которым получаете удовольствие от совместной работы','Коллега, который поддерживает физическую и психическую форму','Коллега, который пропагандирует безупречность в исполнении поручений','Коллега, работа которого отличается наибольшей полезностью'],
-    recommended:0,
-    explain:'Настоящий лидер показывает пример: открыто демонстрирует свои результаты и ошибки. Это вдохновляет и обучает команду.' },
-  { id:'l2', comp:'leader', type:'choice', twin_id:null,
-    text:'Для наиболее слаженной работы отдела нужно избрать лидера. На какое качество ориентироваться при выборе?',
-    options:['Умение видеть последствия событий коллективной работы и отвечать за них','Умение контролировать работу свою и коллег','Умение позитивно влиять на коллег','Умение вдохновлять коллег','Умение понятно излагать мысли и планы'],
-    recommended:0,
-    explain:'Лидерство в госслужбе = ответственность за коллективный результат. Видеть последствия + готовность отвечать — ключевое качество руководителя.' },
-  { id:'l3', comp:'leader', type:'choice', twin_id:null,
-    text:'Среди сотрудников руководство ищет лидера: требовательность к себе, обязательность, ответственность за результаты. В какой деятельности лучше всего проявятся эти качества?',
-    options:['В заданиях с поэтапно возрастающей ответственностью','В заданиях, где нужно учитывать интересы всех участников','В заданиях, результат которых зависит от умения влиять на людей','В заданиях, где нужно быть объективным и критиковать','В заданиях, где надо выражать и отстаивать убеждения'],
-    recommended:0,
-    explain:'Возрастающая ответственность — лучший тест на соответствие лидерским качествам. Человек показывает, как держит всё больший груз.' },
+  {id:'l1', comp:'leader', twin_id:null,
+   text:'Один из коллег рвётся стать лидером отдела. Какой признак укажет на настоящего лидера?',
+   options:['Коллега, который поддерживает отличную физическую форму','Коллега, работая с которым приятно','Коллега, пропагандирующий безупречность в исполнении поручений','Коллега, работа которого наиболее полезна','Коллега, который демонстрирует результаты своей работы и открыто работает над ошибками'],
+   recommended:4,
+   explain:'Настоящий лидер показывает пример: открыто демонстрирует результаты и признаёт ошибки. Это вдохновляет и обучает команду. Просто "приятный" (б) или "исполнительный" (в) — недостаточно для лидерской роли.'},
+
+  {id:'l2', comp:'leader', twin_id:null,
+   text:'При выборе лидера отдела на какое качество следует ориентироваться в первую очередь?',
+   options:['Умение позитивно влиять на коллег','Умение контролировать работу своих и чужую','Умение вдохновлять коллег','Умение понятно излагать мысли','Умение видеть последствия коллективной работы и самостоятельно отвечать за них'],
+   recommended:4,
+   explain:'Лидерство в госслужбе = ответственность за коллективный результат. Видеть последствия + готовность отвечать — ключевое. Вдохновлять (в) и влиять (а) важны, но без ответственности за результат это не лидерство.'},
+
+  {id:'l3', comp:'leader', twin_id:null,
+   text:'В какой деятельности лучше всего проявятся лидерские качества: требовательность к себе, обязательность, ответственность?',
+   options:['В заданиях, где нужно учитывать интересы всех','В заданиях, где результат зависит от умения влиять на людей','В заданиях с поэтапно возрастающей ответственностью','В заданиях, где нужно быть объективным','В заданиях, где надо отстаивать убеждения'],
+   recommended:2,
+   explain:'Возрастающая ответственность — лучший испытательный стенд для лидера. Человек показывает, как удерживает всё больший груз ответственности. Это прямо соответствует заявленным качествам: требовательность + обязательность.'},
 
   // ── СТРАТЕГИЧЕСКОЕ МЫШЛЕНИЕ ──
-  { id:'st1', comp:'strategy', type:'choice', twin_id:null,
-    text:'Вам поручили организацию и проведение торжественного мероприятия. Какое качество Вы бы применили?',
-    options:['Умение управлять, целенаправленно регулировать ход мероприятий','Умение сотрудничать со специалистами в планировании','Умение быть ярким примером активности и инициативности','Умение мотивировать сотрудников к общественной активности','Умение самостоятельно проводить торжественные мероприятия'],
-    recommended:0,
-    explain:'Организация мероприятия = управление и координация. Стратегическое мышление + управление деятельностью: держать весь процесс под контролем.' },
-  { id:'st2', comp:'strategy', type:'number',  twin_id:null,
-    text:'Определите недостающее число: 4, 5, 8, 9, 12, 13, ?, ?',
-    options:['16 и 17','15 и 16','17 и 18','14 и 16','13 и 16'],
-    recommended:0,
-    explain:'Закономерность: +1, +3, +1, +3... Т.е. 13+3=16, 16+1=17. Ответ: 16 и 17.' },
-  { id:'st3', comp:'strategy', type:'number', twin_id:null,
-    text:'Определите недостающее число: 6, 11, ?, 27',
-    options:['18','16','20','14','22'],
-    recommended:0,
-    explain:'2²+2=6, 3²+2=11, 4²+2=18, 5²+2=27. Ответ: 18.' },
-  { id:'st4', comp:'strategy', type:'number', twin_id:null,
-    text:'Определите недостающее число: 18, 10, 6, 4, ?',
-    options:['3','2','5','1','4'],
-    recommended:0,
-    explain:'(18+2)/2=10, (10+2)/2=6, (6+2)/2=4, (4+2)/2=3. Ответ: 3.' },
-  { id:'st5', comp:'strategy', type:'number', twin_id:null,
-    text:'Определите недостающее число: 47, 38, 29, 10, ?',
-    options:['1','2','11','20','0'],
-    recommended:0,
-    explain:'Цифра единиц: 7,8,9,0,1 — растёт на 1 по кругу. Ответ: 1.' },
+  {id:'st1', comp:'strategy', twin_id:null,
+   text:'Вам поручили организацию и проведение торжественного мероприятия. Какое качество Вы бы применили прежде всего?',
+   options:['Умение сотрудничать со специалистами','Умение быть ярким примером инициативности','Умение управлять и целенаправленно регулировать ход мероприятий','Умение мотивировать сотрудников к активности','Умение самостоятельно всё провести'],
+   recommended:2,
+   explain:'Организация мероприятия = управление и координация всего процесса. Стратегическое мышление + управление деятельностью: держать весь процесс под контролем, видеть картину целиком. Делать всё самому (д) — не стратегия.'},
+
+  {id:'st2', comp:'strategy', twin_id:null,
+   text:'Определите недостающие числа: 4, 5, 8, 9, 12, 13, ?, ?',
+   options:['15 и 16','17 и 18','14 и 16','16 и 17','13 и 16'],
+   recommended:3,
+   explain:'Закономерность: чередование +1 и +3. Шаг 1: 4→5 (+1). Шаг 2: 5→8 (+3). Шаг 3: 8→9 (+1). Шаг 4: 9→12 (+3). Шаг 5: 12→13 (+1). Шаг 6: 13→? (+3) = 16. Шаг 7: 16→? (+1) = 17. Ответ: 16 и 17.'},
+
+  {id:'st3', comp:'strategy', twin_id:null,
+   text:'Определите недостающее число: 6, 11, ?, 27',
+   options:['16','20','14','22','18'],
+   recommended:4,
+   explain:'Закономерность: каждое число = n² + 2, где n = 2, 3, 4, 5. Проверка: 2²+2 = 4+2 = 6 ✓. 3²+2 = 9+2 = 11 ✓. 4²+2 = 16+2 = 18 — это и есть недостающее число. 5²+2 = 25+2 = 27 ✓. Ответ: 18.'},
+
+  {id:'st4', comp:'strategy', twin_id:null,
+   text:'Определите недостающее число: 18, 10, 6, 4, ?',
+   options:['2','5','1','4','3'],
+   recommended:4,
+   explain:'Закономерность: (текущее число + 2) ÷ 2 = следующее число. Шаг 1: (18+2)÷2 = 20÷2 = 10 ✓. Шаг 2: (10+2)÷2 = 12÷2 = 6 ✓. Шаг 3: (6+2)÷2 = 8÷2 = 4 ✓. Шаг 4: (4+2)÷2 = 6÷2 = 3. Ответ: 3.'},
+
+  {id:'st5', comp:'strategy', twin_id:null,
+   text:'Определите недостающее число: 47, 38, 29, 10, ?',
+   options:['2','11','20','0','1'],
+   recommended:4,
+   explain:'Здесь две закономерности одновременно. Первая — цифра десятков убывает: 4, 3, 2, 1, 0... Вторая — цифра единиц возрастает по кругу: 7, 8, 9, 0, 1... Значит следующее число: десятки = 0, единицы = 1. Ответ: 1. Дополнительная проверка: разности между числами — 9, 9, 19, 9 — закономерность неравномерна, поэтому метод "по разрядам" надёжнее.'},
+
+  {id:'st6', comp:'strategy', twin_id:null,
+   text:'Какое слово является лишним: брат, сват, свояк, дед, зять, сосед?',
+   options:['брат','дед','зять','сосед','свояк'],
+   recommended:3,
+   explain:'Все слова, кроме "сосед", обозначают родственников: брат — кровный родственник, сват — родственник через брак детей, свояк — муж сестры жены, дед — кровный родственник, зять — муж дочери. Сосед — не родственник, а человек, живущий рядом. Это задание на аналитическое мышление: найти принцип объединения группы и выявить исключение.'},
+
+  {id:'st7', comp:'strategy', twin_id:null,
+   text:'Определите основное в содержании текста: «В семье тёплые отношения, они поддерживают и понимают друг друга с полуслова»',
+   options:['Тёплые отношения','Поддержка','Понимание','Дружная семья','Все дружат'],
+   recommended:3,
+   explain:'Стратегическое мышление = умение выделить главное из текста, увидеть общую картину. "Дружная семья" — это обобщающий вывод, который включает в себя и тёплые отношения, и поддержку, и понимание. Частные признаки (а, б, в) — лишь детали, а не суть. "Все дружат" (д) — слишком размыто и не передаёт семейный контекст.'},
 
   // ── УПРАВЛЕНИЕ ИЗМЕНЕНИЯМИ ──
-  { id:'ch1', comp:'change', type:'choice', twin_id:'ch2',
-    text:'Вы замечаете, что один из коллег часто рассказывает о посещении религиозной организации и предложил посетить их презентацию. Как поступите?',
-    options:['Разъясню ему, что для распространения убеждений есть отведённые места','Выражу ему отрицательное мнение','С пониманием выслушаю человека','Проигнорирую человека','Возьму адрес презентации'],
-    recommended:0,
-    explain:'Корректная позиция: не осуждать, но указать на нормы распространения убеждений на рабочем месте. Это этично и законно.' },
-  { id:'ch2', comp:'change', type:'choice', twin_id:'ch1',
-    text:'В работе поможет использование только всего нового, а старые методы тормозят работу. Согласны?',
-    options:['Согласен, но старые методы тоже заслуживают внимания','Полностью согласен — нужно только новое','Не согласен — только старые проверенные методы','Зависит от конкретной задачи','Нет определённого мнения'],
-    recommended:0,
-    explain:'Управление изменениями = баланс. Нельзя отрицать новое, но и полностью отказываться от проверенных методов неразумно. Срабатывает как близнец к ch1 по теме догматизма.' },
+  {id:'ch1', comp:'change', twin_id:'ch2',
+   text:'Коллега часто рассказывает о религиозной организации и предлагает посетить их презентацию прямо на работе. Как поступите?',
+   options:['Выражу ему отрицательное мнение публично','С пониманием выслушаю и соглашусь','Разъясню ему, что для распространения убеждений есть специально отведённые места','Проигнорирую человека','Возьму адрес презентации'],
+   recommended:2,
+   explain:'Корректная позиция: не осуждать лично, но чётко указать на нормы. Рабочее место — не место для распространения убеждений. Это этично, законно и не создаёт конфликта. Публичное осуждение (а) — нарушение этики.'},
+
+  {id:'ch2', comp:'change', twin_id:'ch1',
+   text:'"В работе помогает только всё новое, старые методы лишь тормозят". Согласны?',
+   options:['Полностью согласен — нужно только новое','Не согласен — только старые проверенные методы','Нет определённого мнения','Зависит от конкретной задачи','Согласен, но старые методы тоже заслуживают внимания'],
+   recommended:4,
+   explain:'Управление изменениями = баланс нового и проверенного. Нельзя отрицать новое (б) — это противоречит инициативности. Но и полностью отказываться от проверенных методов (а) — неразумно. Правильная позиция: использовать лучшее из обоих подходов.'},
+
+  {id:'ch3', comp:'change', twin_id:null,
+   text:'Руководство объявило о новой системе отчётности, которая существенно меняет привычные процессы. Ваша реакция?',
+   options:['Буду сопротивляться — непонятно зачем менять то, что работает','Подожду пока другие освоят, потом посмотрю','Сразу начну изучать новую систему и помогу коллегам разобраться','Выполню требование формально, но продолжу по старому','Попрошу объяснить, зачем это нужно, прежде чем начать'],
+   recommended:2,
+   explain:'Управление изменениями = принимать изменения активно, а не пассивно. Изучить самому + помочь коллегам — это лидерская позиция. Формальное выполнение при сохранении старых привычек (г) — скрытое сопротивление изменениям.'},
 ];
 
 // ═══════════════════════════════════════
-//  STATE
+// STATE
 // ═══════════════════════════════════════
-let currentQuestions = [];
-let currentIndex = 0;
-let answers = {}; // id -> option index
-let timerInterval = null;
-let timerSeconds = 0;
-let isFullTest = false;
-let selectedMode = 'single';
-let selectedComp = null;
+let currentQuestions=[], currentIndex=0, answers={};
+let timerInterval=null, timerSeconds=0;
+let selectedComp=null, lastResult=null;
 
 // ═══════════════════════════════════════
-//  NAVIGATION
+// NAVIGATION
 // ═══════════════════════════════════════
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 // ═══════════════════════════════════════
-//  BUILD COMPETENCY LIST
+// BUILD COMP LIST (справочник)
 // ═══════════════════════════════════════
-function buildCompList() {
-  const el = document.getElementById('comp-list');
-  COMPETENCIES.forEach((c, i) => {
-    const div = document.createElement('div');
-    div.className = 'comp-card';
-    div.innerHTML = `
+function buildCompList(){
+  const el=document.getElementById('comp-list');
+  COMPETENCIES.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='comp-card';
+    const qCount=QUESTIONS.filter(q=>q.comp===c.id).length;
+    div.innerHTML=`
       <div class="comp-header">
-        <div class="comp-num" style="background:linear-gradient(135deg,${c.color},${c.color}99)">${i+1}</div>
+        <div class="comp-num" style="background:linear-gradient(135deg,${c.color},${c.color}99);color:#fff">${i+1}</div>
         <div class="comp-name">${c.name}</div>
       </div>
       <div class="comp-def">${COMP_DEFS[c.id]}</div>
-      <span class="comp-tag" style="background:${c.color}22;color:${c.color};border:1px solid ${c.color}44">${c.tag}</span>
-    `;
+      <span class="comp-tag" style="background:${c.color}22;color:${c.color};border:1px solid ${c.color}44">${c.tag} · ${qCount} вопр.</span>`;
     el.appendChild(div);
   });
 }
 
 // ═══════════════════════════════════════
-//  BUILD COMP PICKER
+// BUILD COMP PICKER
 // ═══════════════════════════════════════
-function buildCompPicker() {
-  const el = document.getElementById('comp-picker');
-  el.innerHTML = '<div style="font-size:13px; color:var(--text2); margin-bottom:4px;">Выбери компетенцию:</div>';
-  COMPETENCIES.forEach(c => {
-    const div = document.createElement('div');
-    div.className = 'comp-select-item';
-    div.textContent = c.name;
-    div.onclick = () => {
-      document.querySelectorAll('.comp-select-item').forEach(x => x.classList.remove('selected'));
+function buildCompPicker(){
+  const el=document.getElementById('comp-picker');
+  COMPETENCIES.forEach(c=>{
+    const div=document.createElement('div');
+    div.className='comp-select-item';
+    const n=QUESTIONS.filter(q=>q.comp===c.id).length;
+    div.textContent=`${c.name} (${n})`;
+    div.onclick=()=>{
+      document.querySelectorAll('.comp-select-item').forEach(x=>x.classList.remove('selected'));
       div.classList.add('selected');
-      selectedComp = c.id;
-      const count = QUESTIONS.filter(q => q.comp === c.id).length;
-      document.getElementById('mode-info').innerHTML = `Выбрано: <strong>${c.name}</strong> · ${count} вопросов`;
+      selectedComp=c.id;
+      document.getElementById('mode-info').innerHTML=`Выбрано: <strong>${c.name}</strong> · ${n} вопросов`;
     };
     el.appendChild(div);
   });
 }
 
-function selectMode(mode) {
-  selectedMode = mode;
-  document.getElementById('mode-single').classList.toggle('selected', mode === 'single');
-  document.getElementById('mode-full-train').classList.toggle('selected', mode === 'full-train');
-  document.getElementById('comp-picker').style.display = mode === 'single' ? 'flex' : 'none';
-  if (mode === 'full-train') {
-    const count = QUESTIONS.length;
-    document.getElementById('mode-info').innerHTML = `Все вопросы: <strong>${count} вопросов</strong> без ограничения времени`;
-    selectedComp = null;
-  } else {
-    document.getElementById('mode-info').textContent = 'Выбери компетенцию для тренировки';
-  }
-}
-
-function startTraining() {
-  if (selectedMode === 'single') {
-    if (!selectedComp) { alert('Выбери компетенцию'); return; }
-    currentQuestions = shuffle(QUESTIONS.filter(q => q.comp === selectedComp));
-    isFullTest = false;
-    timerSeconds = 0;
-  } else {
-    currentQuestions = shuffle([...QUESTIONS]);
-    isFullTest = false;
-    timerSeconds = 0;
-  }
-  launchTest(false);
-}
-
-function startFullTest() {
-  currentQuestions = shuffle([...QUESTIONS]);
-  isFullTest = true;
-  timerSeconds = 100 * 60;
-  launchTest(true);
-}
-
-function launchTest(withTimer) {
-  currentIndex = 0;
-  answers = {};
+function startTraining(){
+  if(!selectedComp){alert('Выбери компетенцию');return;}
+  currentQuestions=shuffle(QUESTIONS.filter(q=>q.comp===selectedComp));
+  answers={};
+  clearInterval(timerInterval);
+  document.getElementById('timer-display').style.display='none';
   showScreen('screen-test');
-  if (withTimer) {
-    document.getElementById('timer-display').style.display = 'flex';
-    startTimer();
-  } else {
-    document.getElementById('timer-display').style.display = 'none';
-  }
+  currentIndex=0;
+  renderQuestion();
+}
+
+function startFullTest(){
+  currentQuestions=shuffle([...QUESTIONS]);
+  answers={};
+  currentIndex=0;
+  timerSeconds=100*60;
+  showScreen('screen-test');
+  document.getElementById('timer-display').style.display='flex';
+  startTimer();
   renderQuestion();
 }
 
 // ═══════════════════════════════════════
-//  TIMER
+// TIMER
 // ═══════════════════════════════════════
-function startTimer() {
+function startTimer(){
   clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
+  timerInterval=setInterval(()=>{
     timerSeconds--;
-    updateTimerDisplay();
-    if (timerSeconds <= 0) { clearInterval(timerInterval); finishTest(); }
-  }, 1000);
-}
-
-function updateTimerDisplay() {
-  const m = Math.floor(timerSeconds / 60);
-  const s = timerSeconds % 60;
-  const el = document.getElementById('timer-display');
-  el.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  el.className = 'timer-badge';
-  if (timerSeconds < 300) el.classList.add('danger');
-  else if (timerSeconds < 600) el.classList.add('warn');
+    const m=Math.floor(timerSeconds/60), s=timerSeconds%60;
+    const el=document.getElementById('timer-display');
+    el.textContent=`⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.className='timer-badge'+(timerSeconds<300?' danger':timerSeconds<600?' warn':'');
+    if(timerSeconds<=0){clearInterval(timerInterval);finishTest();}
+  },1000);
 }
 
 // ═══════════════════════════════════════
-//  RENDER QUESTION
+// RENDER QUESTION
 // ═══════════════════════════════════════
-function renderQuestion() {
-  const q = currentQuestions[currentIndex];
-  const total = currentQuestions.length;
-  const comp = COMPETENCIES.find(c => c.id === q.comp);
+function renderQuestion(){
+  const q=currentQuestions[currentIndex];
+  const total=currentQuestions.length;
+  const comp=COMPETENCIES.find(c=>c.id===q.comp);
+  document.getElementById('q-counter').textContent=`${currentIndex+1} / ${total}`;
+  document.getElementById('progress-fill').style.width=`${((currentIndex+1)/total)*100}%`;
+  const cl=document.getElementById('comp-label');
+  cl.textContent=comp.name;
+  cl.style.cssText=`background:${comp.color}22;color:${comp.color};border-color:${comp.color}44`;
+  document.getElementById('question-text').textContent=q.text;
 
-  document.getElementById('q-counter').textContent = `${currentIndex+1} / ${total}`;
-  document.getElementById('progress-fill').style.width = `${((currentIndex+1)/total)*100}%`;
-  document.getElementById('comp-label').textContent = comp.name;
-  document.getElementById('comp-label').style.background = `${comp.color}22`;
-  document.getElementById('comp-label').style.color = comp.color;
-  document.getElementById('comp-label').style.borderColor = `${comp.color}44`;
-  document.getElementById('question-text').textContent = q.text;
-
-  const ol = document.getElementById('options-list');
-  ol.innerHTML = '';
-  const letters = ['а','б','в','г','д'];
-  q.options.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn' + (answers[q.id] === i ? ' selected' : '');
-    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
-    btn.onclick = () => selectAnswer(q.id, i);
+  const ol=document.getElementById('options-list');
+  ol.innerHTML='';
+  const letters=['а','б','в','г','д'];
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option-btn'+(answers[q.id]===i?' selected':'');
+    btn.innerHTML=`<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick=()=>{answers[q.id]=i;renderQuestion();};
     ol.appendChild(btn);
   });
-
-  document.getElementById('btn-prev').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
-  document.getElementById('btn-next').textContent = currentIndex === total - 1 ? 'Завершить' : 'Далее →';
+  document.getElementById('btn-prev').style.visibility=currentIndex===0?'hidden':'visible';
+  document.getElementById('btn-next').textContent=currentIndex===total-1?'Завершить ✓':'Далее →';
 }
 
-function selectAnswer(qId, idx) {
-  answers[qId] = idx;
-  renderQuestion();
-}
+function prevQuestion(){if(currentIndex>0){currentIndex--;renderQuestion();}}
 
-function prevQuestion() {
-  if (currentIndex > 0) { currentIndex--; renderQuestion(); }
-}
-
-function nextQuestion() {
-  const q = currentQuestions[currentIndex];
-  if (answers[q.id] === undefined) { 
-    // highlight
-    document.getElementById('question-text').style.borderColor = 'var(--danger)';
-    setTimeout(() => document.getElementById('question-text').style.borderColor = 'var(--border)', 800);
+function nextQuestion(){
+  const q=currentQuestions[currentIndex];
+  if(answers[q.id]===undefined){
+    const qt=document.getElementById('question-text');
+    qt.style.borderColor='var(--danger)';
+    setTimeout(()=>qt.style.borderColor='var(--border)',700);
     return;
   }
-  if (currentIndex < currentQuestions.length - 1) {
-    currentIndex++;
-    renderQuestion();
-  } else {
-    finishTest();
-  }
+  if(currentIndex<currentQuestions.length-1){currentIndex++;renderQuestion();}
+  else finishTest();
 }
 
-function confirmExit() {
-  if (confirm('Выйти из теста? Прогресс будет потерян.')) {
-    clearInterval(timerInterval);
-    showScreen('screen-home');
+function confirmExit(){
+  if(confirm('Выйти из теста? Прогресс будет потерян.')){
+    clearInterval(timerInterval);showScreen('screen-home');
   }
 }
 
 // ═══════════════════════════════════════
-//  FINISH & RESULTS
+// FINISH & RESULTS
 // ═══════════════════════════════════════
-function finishTest() {
+function finishTest(){
   clearInterval(timerInterval);
-  const result = calculateResults();
-  renderResults(result);
+  lastResult=calculateResults();
+  renderResults(lastResult);
   showScreen('screen-results');
+  switchTab('comp');
 }
 
-function calculateResults() {
-  // Find all twin pairs in played questions
-  const played = currentQuestions.filter(q => answers[q.id] !== undefined);
-  
-  // Contradiction check
-  const checkedPairs = new Set();
-  const contradictions = [];
-  
-  played.forEach(q => {
-    if (!q.twin_id) return;
-    const pairKey = [q.id, q.twin_id].sort().join('-');
-    if (checkedPairs.has(pairKey)) return;
-    checkedPairs.add(pairKey);
-    
-    const twin = played.find(x => x.id === q.twin_id);
-    if (!twin) return;
-    
-    const myAns = answers[q.id];
-    const twinAns = answers[twin.id];
-    
-    // Logic: both should choose recommended, or both should be consistent
-    // Contradiction = one chose recommended, other didn't
-    const qOk = myAns === q.recommended;
-    const twinOk = twinAns === twin.recommended;
-    const isContradiction = qOk !== twinOk;
-    
-    contradictions.push({ q, twin, myAns, twinAns, isContradiction });
+function calculateResults(){
+  const played=currentQuestions.filter(q=>answers[q.id]!==undefined);
+
+  // Twins
+  const checkedPairs=new Set(), twins=[];
+  played.forEach(q=>{
+    if(!q.twin_id)return;
+    const key=[q.id,q.twin_id].sort().join('-');
+    if(checkedPairs.has(key))return;
+    checkedPairs.add(key);
+    const twin=played.find(x=>x.id===q.twin_id);
+    if(!twin)return;
+    const qOk=answers[q.id]===q.recommended;
+    const tOk=answers[twin.id]===twin.recommended;
+    twins.push({q,twin,myAns:answers[q.id],twinAns:answers[twin.id],conflict:qOk!==tOk});
   });
 
-  // Credibility score
-  const totalPairs = contradictions.length;
-  const badPairs = contradictions.filter(x => x.isContradiction).length;
-  const credibility = totalPairs > 0 ? Math.round(((totalPairs - badPairs) / totalPairs) * 100) : 75;
+  const totalPairs=twins.length;
+  const badPairs=twins.filter(x=>x.conflict).length;
+  const credibility=totalPairs>0?Math.round(((totalPairs-badPairs)/totalPairs)*100):
+    Math.round((played.filter(q=>answers[q.id]===q.recommended).length/Math.max(played.length,1))*100);
 
-  // Per-competency
-  const compScores = {};
-  COMPETENCIES.forEach(c => {
-    const cQuestions = played.filter(q => q.comp === c.id);
-    if (cQuestions.length === 0) return;
-    const correct = cQuestions.filter(q => answers[q.id] === q.recommended).length;
-    compScores[c.id] = Math.round((correct / cQuestions.length) * 100);
+  // Per comp
+  const compScores={};
+  COMPETENCIES.forEach(c=>{
+    const cq=played.filter(q=>q.comp===c.id);
+    if(!cq.length)return;
+    compScores[c.id]=Math.round((cq.filter(q=>answers[q.id]===q.recommended).length/cq.length)*100);
   });
 
-  return { credibility, contradictions, compScores, totalPlayed: played.length };
+  return {credibility,twins,compScores,played};
 }
 
-function renderResults(result) {
-  const { credibility, contradictions, compScores } = result;
-  
-  // Circle
-  const arc = document.getElementById('score-arc');
-  const circumference = 326.7;
-  arc.style.strokeDashoffset = circumference - (circumference * credibility / 100);
-  document.getElementById('score-num').textContent = credibility + '%';
-  
-  // Verdict
-  let verdict, sub, color;
-  if (credibility >= 80) {
-    verdict = '✅ Отличный результат';
-    sub = 'Высокий уровень достоверности. Вы готовы к ОЛК.';
-    color = 'var(--success)';
-  } else if (credibility >= 50) {
-    verdict = '⚠️ Приемлемый результат';
-    sub = 'Порог пройден, но есть противоречия. Повторите тест.';
-    color = 'var(--warn)';
-  } else {
-    verdict = '❌ Ниже порога';
-    sub = 'Менее 50% достоверности — пересдача через 15 дней. Проработайте противоречия.';
-    color = 'var(--danger)';
-  }
-  document.getElementById('result-verdict').textContent = verdict;
-  document.getElementById('result-verdict').style.color = color;
-  document.getElementById('result-sub').textContent = sub;
+function renderResults(result){
+  const {credibility,twins,compScores,played}=result;
 
-  // Competency bars
-  const secComp = document.getElementById('section-comp-results');
-  secComp.innerHTML = '<h3>По компетенциям</h3>';
-  Object.entries(compScores).forEach(([cid, pct]) => {
-    const comp = COMPETENCIES.find(c => c.id === cid);
-    const barColor = pct >= 70 ? 'var(--success)' : pct >= 50 ? 'var(--warn)' : 'var(--danger)';
-    const row = document.createElement('div');
-    row.className = 'comp-result-row';
-    row.innerHTML = `
-      <div class="comp-result-name">${comp.name}</div>
-      <div class="comp-bar"><div class="comp-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
-      <div class="comp-pct" style="color:${barColor}">${pct}%</div>
-    `;
-    secComp.appendChild(row);
+  // Score circle
+  const arc=326.7;
+  document.getElementById('score-arc').style.strokeDashoffset=arc-(arc*credibility/100);
+  document.getElementById('score-num').textContent=credibility+'%';
+
+  let verdict,sub,color;
+  if(credibility>=80){verdict='✅ Отличный результат';sub='Высокий уровень достоверности. Вы готовы к ОЛК.';color='var(--success)';}
+  else if(credibility>=50){verdict='⚠️ Приемлемый результат';sub='Порог пройден (50%), но есть противоречия. Изучите разбор ответов.';color='var(--warn)';}
+  else{verdict='❌ Ниже порога';sub='Менее 50% достоверности — в реальном ОЛК пересдача через 15 дней. Проработайте противоречия.';color='var(--danger)';}
+  document.getElementById('result-verdict').textContent=verdict;
+  document.getElementById('result-verdict').style.color=color;
+  document.getElementById('result-sub').textContent=sub;
+
+  // Comp scores
+  const sc=document.getElementById('section-comp-results');
+  sc.innerHTML='<h3>Результат по компетенциям</h3>';
+  Object.entries(compScores).forEach(([cid,pct])=>{
+    const comp=COMPETENCIES.find(c=>c.id===cid);
+    const bc=pct>=70?'var(--success)':pct>=50?'var(--warn)':'var(--danger)';
+    const row=document.createElement('div');
+    row.className='comp-result-row';
+    row.innerHTML=`<div class="comp-result-name">${comp.name}</div>
+      <div class="comp-bar"><div class="comp-bar-fill" style="width:${pct}%;background:${bc}"></div></div>
+      <div class="comp-pct" style="color:${bc}">${pct}%</div>`;
+    sc.appendChild(row);
   });
 
-  // Contradictions
-  const secContr = document.getElementById('section-contradictions');
-  if (contradictions.length === 0) {
-    secContr.innerHTML = '<h3>Вопросы-близнецы</h3><div style="color:var(--text2);font-size:13px;">В этой тренировке вопросы-близнецы не встретились.</div>';
+  // Review — разбор каждого ответа
+  const sr=document.getElementById('section-review');
+  sr.innerHTML='<h3>Разбор каждого ответа</h3>';
+  const letters=['а','б','в','г','д'];
+
+  // Check which questions have twin conflicts
+  const conflictIds=new Set();
+  twins.filter(t=>t.conflict).forEach(t=>{conflictIds.add(t.q.id);conflictIds.add(t.twin.id);});
+
+  played.forEach(q=>{
+    const userAns=answers[q.id];
+    const isCorrect=userAns===q.recommended;
+    const hasTwinConflict=conflictIds.has(q.id)&&isCorrect; // correct but twin is wrong
+
+    let cls='review-item ';
+    let statusText='';
+    if(!isCorrect){cls+='wrong';statusText='✗ Неверный ответ';}
+    else if(hasTwinConflict){cls+='twin-conflict';statusText='⚡ Верно, но есть противоречие с парным вопросом';}
+    else{cls+='correct';statusText='✓ Верный ответ';}
+
+    const item=document.createElement('div');
+    item.className=cls;
+    item.innerHTML=`
+      <div class="review-status">${statusText}</div>
+      <div class="review-q">${q.text}</div>
+      ${!isCorrect?`<div class="review-your">Ваш ответ: <span>${letters[userAns]}. ${q.options[userAns]}</span></div>`:''}
+      ${!isCorrect?`<div class="review-correct">Рекомендуемый ответ: <span>${letters[q.recommended]}. ${q.options[q.recommended]}</span></div>`:''}
+      <div class="review-explain"><strong>Логика:</strong> ${q.explain}</div>`;
+    sr.appendChild(item);
+  });
+
+  // Twins section
+  const st=document.getElementById('section-twins');
+  if(!twins.length){
+    st.innerHTML='<h3>Вопросы-близнецы</h3><div style="color:var(--text2);font-size:13px">В этой тренировке вопросы-близнецы не встретились.</div>';
     return;
   }
-  secContr.innerHTML = '<h3>Вопросы-близнецы</h3>';
-  contradictions.forEach(({ q, twin, myAns, twinAns, isContradiction }) => {
-    const item = document.createElement('div');
-    item.className = 'contradiction-item' + (isContradiction ? '' : ' ok');
-    item.innerHTML = `
-      <div class="contr-label">${isContradiction ? '⚡ Противоречие обнаружено' : '✓ Ответы согласованы'}</div>
-      <div class="contr-q">Вопрос 1: ${q.text.substring(0,60)}...</div>
-      <div class="contr-a">Ваш ответ: «${q.options[myAns]}»</div>
-      <div class="contr-q" style="margin-top:6px">Вопрос 2: ${twin.text.substring(0,60)}...</div>
-      <div class="contr-a">Ваш ответ: «${twin.options[twinAns]}»</div>
-      ${isContradiction ? `<div class="contr-explain">💡 ${q.explain}</div>` : ''}
-    `;
-    secContr.appendChild(item);
+  st.innerHTML='<h3>Вопросы-близнецы</h3>';
+  twins.forEach(({q,twin,myAns,twinAns,conflict})=>{
+    const item=document.createElement('div');
+    item.className='review-item '+(conflict?'twin-conflict':'correct');
+    item.innerHTML=`
+      <div class="review-status">${conflict?'⚡ Противоречие обнаружено':'✓ Ответы согласованы'}</div>
+      <div class="review-q">Вопрос 1: ${q.text}</div>
+      <div class="review-your">Ваш ответ: <span style="color:${myAns===q.recommended?'var(--success)':'var(--danger)'}">${q.options[myAns]}</span></div>
+      <div style="margin-top:8px" class="review-q">Вопрос 2: ${twin.text}</div>
+      <div class="review-your">Ваш ответ: <span style="color:${twinAns===twin.recommended?'var(--success)':'var(--danger)'}">${twin.options[twinAns]}</span></div>
+      ${conflict?`<div class="review-explain"><strong>Почему противоречие:</strong> ${q.explain}</div>`:''}`;
+    st.appendChild(item);
+  });
+}
+
+function switchTab(tab){
+  ['comp','review','twin'].forEach(t=>{
+    document.getElementById(`tab-${t}`).classList.toggle('active',t===tab);
+    document.getElementById(`tab-${t}-content`).style.display=t===tab?'block':'none';
   });
 }
 
 // ═══════════════════════════════════════
-//  UTILS
+// UTILS
 // ═══════════════════════════════════════
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
   }
   return a;
 }
 
-// ═══════════════════════════════════════
-//  INIT
-// ═══════════════════════════════════════
+// INIT
 buildCompList();
 buildCompPicker();
-selectMode('single');
-
-// Register SW
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
